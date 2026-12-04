@@ -1,0 +1,15 @@
+﻿preprocessing:
+  sample_rate: 16000  # Target sampling rate in Hz (16 kHz mono waveform)
+  channels: 1         # Number of audio channels (1 = mono)
+  noise_reduction:
+    enabled: false    # Optional noise reduction toggle (evaluated experimentally, e.g., with MUSAN)
+
+asr:
+  language: "es"                                              # Target transcription language code (Spanish)
+  whisper_model: "openai/whisper-medium"                      # Pretrained multilingual Whisper encoder-decoder model
+  decoding: "greedy"                                          # Decoding strategy: "greedy" or "beam_5" (beam search)
+  beam_size: 5                                                # Beam width used when beam search decoding is enabled
+  max_region_duration_s: 30.0                                 # Maximum merged speech region duration in seconds (Whisper context window)
+  min_region_gap_s: 0.3                                       # Minimum silence gap (tau_sep) in seconds before splitting speech regions
+  ctc_model: "jonatasgrosman/wav2vec2-large-xlsr-53-spanish"  # CTC-finetuned wav2vec 2.0 model for forced word alignment in Spanish
+  interpolation_fallback: "linear_neighbors"                  # Fallback strategy to estimate timestamps for unaligned words (e.g., numerals)
