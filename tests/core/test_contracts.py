@@ -1,0 +1,108 @@
+"""Contract tests: every mock is valid, save/load round-trips, and malformed artifacts are rejected."""
+
+from dataclasses import replace
+
+import numpy as np
+import pytest
+
+from src.core.contracts import (
+    CONTRACTS,
+    MOCK_BUILDERS,
+    Attributes,
+    ContractError,
+    ExclusiveTurns,
+    IdentityMap,
+    Segmentation,
+    SpeakerEmbeddings,
+    Turns,
+    Words,
+)
+from src.core.testing import SAMPLE_DIR, load_sample
+
+
+@pytest.mark.parametrize("contract", CONTRACTS, ids=lambda c: c.__name__)
+def test_every_contract_has_a_mock_builder(contract):
+    assert contract in MOCK_BUILDERS, f"register a builder with @mock_builder({contract.__name__})"
+
+
+@pytest.mark.parametrize("contract", CONTRACTS, ids=lambda c: c.__name__)
+def test_mock_is_committed_and_valid(contract):
+    path = SAMPLE_DIR / contract.filename
+    assert path.exists(), f"missing {path}: run `python scripts/make_mocks.py`"
+    contract.load(path)
+
+
+@pytest.mark.parametrize("contract", CONTRACTS, ids=lambda c: c.__name__)
+def test_save_load_round_trip(contract, tmp_path):
+    original = contract.load(SAMPLE_DIR)
+    loaded = contract.load(original.save(tmp_path))
+    for name, value in vars(original).items():
+        other = getattr(loaded, name)
+        if isinstance(value, np.ndarray):
+            np.testing.assert_allclose(other, value, rtol=1e-6, atol=1e-6, equal_nan=True)
+        elif name == "turns":  # RTTM stores milliseconds
+            assert [t.speaker for t in other] == [t.speaker for t in value]
+            np.testing.assert_allclose(
+                [(t.start, t.end) for t in other], [(t.start, t.end) for t in value], atol=2e-3
+            )
+        elif name != "uri":
+            assert other == value, name
+
+
+def test_sample_is_consistent():
+    s = load_sample()
+    seg, emb = s.segmentation, s.embeddings
+    assert (
+        emb.e.shape[:2] == seg.s.shape[0::2]
+    ), "embeddings must have one row per (window, local speaker)"
+    assert {t.speaker for t in s.turns.turns} <= {
+        f"SPEAKER_{i:02d}" for i in range(emb.num_clusters)
+    }
+    assert (
+        abs(s.audio.duration - (seg.window_starts[-1] + seg.window_duration)) < seg.window_step + 1
+    )
+
+
+# ----------------------------------------------------------------------------- rejections
+
+
+def test_segmentation_rejects_non_binary_b():
+    seg = Segmentation.load(SAMPLE_DIR)
+    with pytest.raises(ContractError, match="binary"):
+        replace(seg, b=seg.b * 2).validate()
+
+
+def test_embeddings_reject_cluster_out_of_range():
+    emb = SpeakerEmbeddings.load(SAMPLE_DIR)
+    pi_w = emb.pi_w.copy()
+    pi_w[0, 0] = emb.num_clusters
+    with pytest.raises(ContractError, match="must be in"):
+        replace(emb, pi_w=pi_w).validate()
+
+
+def test_exclusive_turns_reject_overlap():
+    with pytest.raises(ContractError, match="overlapping"):
+        ExclusiveTurns("x", [(0.0, 2.0, "A"), (1.0, 3.0, "B")]).validate()
+    Turns("x", [(0.0, 2.0, "A"), (1.0, 3.0, "B")]).validate()  # normal turns may overlap
+
+
+def test_words_must_be_sorted():
+    words = Words.load(SAMPLE_DIR)
+    with pytest.raises(ContractError, match="sorted"):
+        replace(words, words=words.words[::-1]).validate()
+
+
+def test_attribute_distributions_sum_to_one():
+    attrs = Attributes.load(SAMPLE_DIR)
+    speaker = next(iter(attrs.speakers.values()))
+    speaker.distributions["sex"] = {"female": 0.7, "male": 0.7}
+    with pytest.raises(ContractError, match="sum"):
+        attrs.validate()
+
+
+def test_identity_map_is_injective():
+    ids = IdentityMap.load(SAMPLE_DIR)
+    labels = list(ids.mapping)
+    ids.mapping[labels[1]] = replace(ids.mapping[labels[0]])
+    with pytest.raises(ContractError, match="twice"):
+        ids.validate()

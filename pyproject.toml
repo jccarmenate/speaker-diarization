@@ -20,7 +20,7 @@ dependencies = [
 [project.optional-dependencies]
 # Heavy, per-block dependencies. Install what your block needs, or [all].
 audio = ["pydub", "imageio-ffmpeg", "torch", "torchaudio"]
-diarization = ["pyannote.audio>=3.1,<4", "torch", "torchaudio"]                                 # P1, P2
+diarization = ["pyannote.audio>=3.1,<4", "torch>=2.1,<2.9", "torchaudio>=2.1,<2.9", "huggingface_hub<1.0"]  # P1, P2 (newer torchaudio/hf_hub break pyannote 3.x)
 asr = ["transformers", "torch", "torchaudio", "pydub", "imageio-ffmpeg"]                         # P3
 fusion = ["transformers", "torch"]                                                               # P4 (A1 BERT variant)
 attributes = ["scikit-learn", "praat-parselmouth", "librosa", "transformers", "torch"]           # P5
@@ -39,10 +39,11 @@ extend-exclude = ["docs"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "NPY"]
+ignore = ["E501", "B905"]  # line length is handled by `ruff format`; zip(strict=) is noise here
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra --strict-markers"
+addopts = "-ra --strict-markers --import-mode=importlib"
 markers = [
     "slow: needs pretrained models, GPU or real data; excluded from PR CI (run with `pytest -m slow`)",
 ]
