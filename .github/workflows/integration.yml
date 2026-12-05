@@ -32,3 +32,8 @@ jobs:
         run: |
           if [ -z "$HF_TOKEN" ]; then echo "::warning::HF_TOKEN secret not set; gated models may fail"; fi
           pytest -m slow
+      - name: Full sample report (with model stages)
+        if: always()
+        run: |
+          python scripts/sample_report.py --slow --markdown report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
