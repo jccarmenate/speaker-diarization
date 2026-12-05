@@ -1,23 +1,48 @@
-﻿[build-system]
+[build-system]
 requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "speaker-diarization"
 version = "0.1.0"
+description = "Speaker-attributed transcription and vocal attribute analysis (ASR + diarization)."
+readme = "README.md"
 requires-python = ">=3.10"
+# Light core: what the contracts, mocks and fast tests need. CI installs only this + [dev].
 dependencies = [
     "numpy",
-    "pydantic",
+    "scipy",
+    "pydantic>=2",
     "pyyaml",
     "soundfile",
-    "pydub",
-    "imageio-ffmpeg",
-    "transformers",
-    "torch",
-    "torchaudio",
 ]
+
+[project.optional-dependencies]
+# Heavy, per-block dependencies. Install what your block needs, or [all].
+audio = ["pydub", "imageio-ffmpeg", "torch", "torchaudio"]
+diarization = ["pyannote.audio>=3.1,<4", "torch", "torchaudio"]                                 # P1, P2
+asr = ["transformers", "torch", "torchaudio", "pydub", "imageio-ffmpeg"]                         # P3
+fusion = ["transformers", "torch"]                                                               # P4 (A1 BERT variant)
+attributes = ["scikit-learn", "praat-parselmouth", "librosa", "transformers", "torch"]           # P5
+evaluation = ["pyannote.metrics", "meeteval", "jiwer", "pandas", "statsmodels", "scikit-learn"]  # P6
+all = ["speaker-diarization[audio,diarization,asr,fusion,attributes,evaluation]"]
+dev = ["ruff>=0.6", "pytest>=8", "pre-commit>=3"]
 
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["src*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "NPY"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "slow: needs pretrained models, GPU or real data; excluded from PR CI (run with `pytest -m slow`)",
+]

@@ -1,0 +1,57 @@
+name: User story
+description: Deliverable functionality of a block
+title: "[P?] "
+labels: ["type:story"]
+body:
+  - type: dropdown
+    id: block
+    attributes:
+      label: Block
+      options:
+        - P1 Segmentation and reconstruction
+        - P2 Embeddings and clustering
+        - P3 ASR branch
+        - P4 Word-speaker fusion and A1
+        - P5 Vocal attributes, A3 and speaker identity
+        - P6 Data, metrics and protocol
+        - All
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      value: "As a **<role>**, I want **<capability>**, so that **<benefit>**."
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Context
+      description: Sections, equations or tables of the design document
+      placeholder: "Design doc §3.3 eqs. (6)-(7), Table 2"
+  - type: textarea
+    id: starts-from
+    attributes:
+      label: Starts from (mock / oracle)
+      description: What you use while the real producer module does not exist yet
+  - type: textarea
+    id: contracts
+    attributes:
+      label: Contracts
+      placeholder: "Consumes: Segmentation. Produces: Turns (RTTM)."
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks
+      value: |
+        - [ ] 
+        - [ ] Unit tests (fast) + validation test against pyannote/reference (`slow`)
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true

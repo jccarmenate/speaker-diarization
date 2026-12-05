@@ -1,0 +1,35 @@
+name: Bug
+description: Something does not work as expected
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: block
+    attributes:
+      label: Block
+      options:
+        - P1 Segmentation and reconstruction
+        - P2 Embeddings and clustering
+        - P3 ASR branch
+        - P4 Word-speaker fusion and A1
+        - P5 Vocal attributes, A3 and speaker identity
+        - P6 Data, metrics and protocol
+        - All
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: Command, config, input file
+    validations:
+      required: true

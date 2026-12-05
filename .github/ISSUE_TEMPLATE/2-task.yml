@@ -1,0 +1,33 @@
+name: Task
+description: Technical, setup or documentation task
+labels: ["type:task"]
+body:
+  - type: dropdown
+    id: block
+    attributes:
+      label: Block
+      options:
+        - P1 Segmentation and reconstruction
+        - P2 Embeddings and clustering
+        - P3 ASR branch
+        - P4 Word-speaker fusion and A1
+        - P5 Vocal attributes, A3 and speaker identity
+        - P6 Data, metrics and protocol
+        - All
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks
+      value: "- [ ] "
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
