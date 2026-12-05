@@ -1,0 +1,10 @@
+# Normalise line endings in the repo (team works on Windows and Linux)
+* text=auto
+*.sh text eol=lf
+*.pdf binary
+*.pptx binary
+*.xlsx binary
+*.png binary
+*.jpg binary
+*.wav binary
+*.npz binary

@@ -1,0 +1,21 @@
+"block:P1":
+  - changed-files:
+      - any-glob-to-any-file: ["src/diarization/segmentation/**", "tests/diarization/segmentation/**"]
+"block:P2":
+  - changed-files:
+      - any-glob-to-any-file: ["src/diarization/clustering/**", "tests/diarization/clustering/**"]
+"block:P3":
+  - changed-files:
+      - any-glob-to-any-file: ["src/asr/**", "tests/asr/**"]
+"block:P4":
+  - changed-files:
+      - any-glob-to-any-file: ["src/fusion/**", "tests/fusion/**"]
+"block:P5":
+  - changed-files:
+      - any-glob-to-any-file: ["src/attributes/**", "tests/attributes/**"]
+"block:P6":
+  - changed-files:
+      - any-glob-to-any-file: ["src/evaluation/**", "tests/evaluation/**"]
+"type:contract-change":
+  - changed-files:
+      - any-glob-to-any-file: ["src/core/contracts/**"]

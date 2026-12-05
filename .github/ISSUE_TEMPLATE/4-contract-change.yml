@@ -1,0 +1,47 @@
+name: Contract change
+description: Change a shared interface (src/core/contracts). Needs approval of every consumer.
+title: "[Contract] "
+labels: ["type:contract-change"]
+body:
+  - type: dropdown
+    id: contract
+    attributes:
+      label: Contract
+      options:
+        - Audio (P3 -> all)
+        - Segmentation (P1 -> P2, P3)
+        - Embeddings & clustering (P2 -> P1, P5)
+        - Turns RTTM (P1 -> P4, P6)
+        - Words (P3 -> P4)
+        - Attributes (P5 -> P6)
+        - Speaker identity map (P5 -> P4, P6)
+        - Config YAML (all -> P6)
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change
+      description: Old vs new format
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why
+    validations:
+      required: true
+  - type: textarea
+    id: consumers
+    attributes:
+      label: Consumers to approve (mention them)
+      placeholder: "@... @..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: Mock generator updated and data/mocks regenerated
+        - label: Contract tests updated
