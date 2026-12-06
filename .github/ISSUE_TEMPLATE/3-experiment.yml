@@ -1,0 +1,60 @@
+name: Experiment
+description: Oracle reduction, design alternative or study run with the P6 harness
+title: "[Exp] "
+labels: ["type:experiment"]
+body:
+  - type: dropdown
+    id: block
+    attributes:
+      label: Block
+      options:
+        - P1 Segmentation and reconstruction
+        - P2 Embeddings and clustering
+        - P3 ASR branch
+        - P4 Word-speaker fusion and A1
+        - P5 Vocal attributes, A3 and speaker identity
+        - P6 Data, metrics and protocol
+        - All
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Oracle reduction (R1-R5)
+        - Alternative (A1-A3)
+        - Robustness / data subset
+        - Hyperparameter search
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis
+      description: Quantifiable, with the expected direction
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Systems compared, data split, strata, config file
+  - type: input
+    id: metrics
+    attributes:
+      label: Metrics
+      placeholder: "DER (no collar, overlap), JER, RTF"
+    validations:
+      required: true
+  - type: textarea
+    id: protocol
+    attributes:
+      label: Statistical protocol
+      value: "Paired by recording; Wilcoxon + Holm; bootstrap CI (1000); same tuning budget for every system."
+  - type: textarea
+    id: result
+    attributes:
+      label: Result and decision
+      description: Fill in when done (proven / not proven / restricted to some strata)

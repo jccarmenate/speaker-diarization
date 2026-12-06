@@ -1,0 +1,27 @@
+# Each folder: owner first, then the review pair. GitHub requests their review automatically.
+# Review pairs: P1 Bazan49 <-> P2 MaureenSales | P3 AmandaMedina17 <-> P4 LianetSoto | P5 sebagonz106 <-> P6 jccarmenate
+
+# Repository tooling and conventions
+/.github/                       @MaureenSales @jccarmenate
+/pyproject.toml                 @MaureenSales @jccarmenate
+/CONTRIBUTING.md                @MaureenSales @jccarmenate
+
+# Shared contracts: any change also needs the approval of every consumer (see CONTRIBUTING.md)
+/src/core/                      @Bazan49 @MaureenSales @AmandaMedina17 @LianetSoto @sebagonz106 @jccarmenate
+/tests/core/                    @Bazan49 @MaureenSales @AmandaMedina17 @LianetSoto @sebagonz106 @jccarmenate
+/configs/                       @Bazan49 @MaureenSales @AmandaMedina17 @LianetSoto @sebagonz106 @jccarmenate
+/data/mocks/                    @Bazan49 @MaureenSales @AmandaMedina17 @LianetSoto @sebagonz106 @jccarmenate
+
+# Blocks
+/src/diarization/segmentation/  @Bazan49 @MaureenSales
+/tests/diarization/segmentation/ @Bazan49 @MaureenSales
+/src/diarization/clustering/    @MaureenSales @Bazan49
+/tests/diarization/clustering/  @MaureenSales @Bazan49
+/src/asr/                       @AmandaMedina17 @LianetSoto
+/tests/asr/                     @AmandaMedina17 @LianetSoto
+/src/fusion/                    @LianetSoto @AmandaMedina17
+/tests/fusion/                  @LianetSoto @AmandaMedina17
+/src/attributes/                @sebagonz106 @jccarmenate
+/tests/attributes/              @sebagonz106 @jccarmenate
+/src/evaluation/                @jccarmenate @sebagonz106
+/tests/evaluation/              @jccarmenate @sebagonz106

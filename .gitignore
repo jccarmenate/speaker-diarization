@@ -1,8 +1,24 @@
-﻿.venv/
+# Python
+.venv/
 __pycache__/
 *.pyc
-.env
+*.egg-info/
+build/
+dist/
+
+# Tools
 .cache/
+.ruff_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+
+# Data and outputs (never committed; see data/README.md). Only small mocks are versioned.
 data/raw/*
 data/interim/*
 !data/mocks/
+outputs/
+models/
+*.ckpt
