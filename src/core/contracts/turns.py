@@ -4,7 +4,7 @@ Speaker turns as RTTM (``SPEAKER <uri> 1 <start> <duration> <NA> <NA> <speaker> 
 
 - :class:`Turns` (``turns.rttm``): normal diarization, overlapping turns allowed;
 - :class:`ExclusiveTurns` (``turns_exclusive.rttm``): at most one speaker at any time (K_f <= 1),
-  used by the word–speaker fusion to resolve overlaps.
+  used by the word–speaker fusion to resolve overlaps (consumers P4, P6 only).
 
 The union of all turns is the voice indicator V_f (Key idea 1): see :meth:`Turns.speech_regions`.
 The same classes hold reference (oracle) turns.

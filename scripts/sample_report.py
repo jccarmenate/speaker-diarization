@@ -26,6 +26,7 @@ MARKER = "<!-- sample-report -->"
 
 def run(root: Path, slow: bool) -> dict:
     sys.path.insert(0, str(root))
+    from src.asr import transcribe
     from src.core.config import load_config, section
     from src.core.contracts import SpeakerEmbeddings
     from src.core.testing import (
@@ -33,6 +34,7 @@ def run(root: Path, slow: bool) -> dict:
         diarization_error,
         load_sample,
         partition_agreement,
+        word_error_rate,
     )
     from src.diarization import clustering, segmentation
     from src.fusion import assign_speakers
@@ -127,6 +129,22 @@ def run(root: Path, slow: bool) -> dict:
         check=lambda r: (
             "DER vs pyannote exclusive",
             diarization_error(sample.exclusive_turns, r)["der"],
+        ),
+    )
+    # --- P3 ASR (models; the committed sample is English) ---------------------------------------
+    stage(
+        "transcribe",
+        "AmandaMedina17",
+        10,
+        transcribe,
+        sample.audio,
+        sample.reference_turns,
+        section(config, "asr") | {"language": "en"},
+        fallback=sample.words,
+        needs_models=True,
+        check=lambda r: (
+            "WER vs reference words",
+            word_error_rate(sample.reference_words.text(), r.text()),
         ),
     )
     # --- P4 fusion (oracle words = R5) ----------------------------------------------------------

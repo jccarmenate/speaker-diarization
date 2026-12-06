@@ -21,12 +21,12 @@ dependencies = [
 # Heavy, per-block dependencies. Install what your block needs, or [all].
 audio = ["pydub", "imageio-ffmpeg", "torch", "torchaudio"]
 diarization = ["pyannote.audio>=3.1,<4", "torch>=2.1,<2.9", "torchaudio>=2.1,<2.9", "huggingface_hub<1.0"]  # P1, P2 (newer torchaudio/hf_hub break pyannote 3.x)
-asr = ["transformers", "torch", "torchaudio", "pydub", "imageio-ffmpeg"]                         # P3
+asr = ["transformers", "torch", "torchaudio", "pydub", "imageio-ffmpeg", "noisereduce"]          # P3 (noisereduce: optional denoising)
 fusion = ["transformers", "torch"]                                                               # P4 (A1 BERT variant)
 attributes = ["scikit-learn", "praat-parselmouth", "librosa", "transformers", "torch"]           # P5
 evaluation = ["pyannote.metrics", "meeteval", "jiwer", "pandas", "statsmodels", "scikit-learn"]  # P6
 all = ["speaker-diarization[audio,diarization,asr,fusion,attributes,evaluation]"]
-dev = ["ruff>=0.6", "pytest>=8", "pre-commit>=3"]
+dev = ["ruff==0.17.6", "pytest>=8", "pre-commit>=3"]  # ruff pinned: same version as .pre-commit-config.yaml and ci.yml
 
 [tool.setuptools.packages.find]
 where = ["."]

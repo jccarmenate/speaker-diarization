@@ -52,9 +52,9 @@ def test_save_load_round_trip(contract, tmp_path):
 def test_sample_is_consistent():
     s = load_sample()
     seg, emb = s.segmentation, s.embeddings
-    assert (
-        emb.e.shape[:2] == seg.s.shape[0::2]
-    ), "embeddings must have one row per (window, local speaker)"
+    assert emb.e.shape[:2] == seg.s.shape[0::2], (
+        "embeddings must have one row per (window, local speaker)"
+    )
     assert {t.speaker for t in s.turns.turns} <= {
         f"SPEAKER_{i:02d}" for i in range(emb.num_clusters)
     }

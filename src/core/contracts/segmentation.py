@@ -1,4 +1,4 @@
-"""Segmentation contract — producer P1 → consumers P2 (embeddings), P3 (voice regions via turns).
+"""Segmentation contract — producer P1 → consumer P2 (embeddings).
 
 Output of Phase 1 (design doc §3.1, §6.1): for C sliding windows of ``window_duration`` seconds,
 F frames per window and K local speakers,

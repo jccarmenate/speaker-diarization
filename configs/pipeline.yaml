@@ -8,7 +8,7 @@
 sample_dir: data/mocks/ami_sample
 sources:
   audio: mock          # P3 preprocessing
-  segmentation: mock   # P1 -> P2, P3
+  segmentation: mock   # P1 -> P2
   embeddings: mock     # P2 -> P1, P5
   turns: mock          # P1 -> P3, P4, P6
   words: mock          # P3 -> P4

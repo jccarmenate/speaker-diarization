@@ -11,9 +11,9 @@ Read inputs and write outputs **only** through these classes::
 | Contract            | File                  | Producer → consumers |
 |---------------------|-----------------------|----------------------|
 | Audio               | audio.wav             | P3 → all             |
-| Segmentation        | segmentation.npz      | P1 → P2, P3          |
+| Segmentation        | segmentation.npz      | P1 → P2              |
 | SpeakerEmbeddings   | embeddings.npz        | P2 → P1, P5          |
-| Turns               | turns.rttm            | P1 → P4, P6          |
+| Turns               | turns.rttm            | P1 → P3, P4, P6      |
 | ExclusiveTurns      | turns_exclusive.rttm  | P1 → P4, P6          |
 | Words               | words.json            | P3 → P4              |
 | Attributes          | attributes.json       | P5 → P6              |
