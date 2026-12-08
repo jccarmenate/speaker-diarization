@@ -14,5 +14,6 @@ def test_transcribe_sample(sample, cfg):
     if words is None:
         pytest.skip("transcribe not implemented yet (#10)")
     assert isinstance(words, Words)
+    words.validate()
     wer = word_error_rate(sample.reference_words.text(), words.text())
     assert wer <= 0.6, f"WER on the AMI sample = {wer:.2%}"

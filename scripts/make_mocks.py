@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import sys
 import urllib.request
@@ -199,11 +200,22 @@ def run_pyannote(waveform: np.ndarray, sample_rate: int) -> dict:
     der = diarization_error(check, Turns(URI, turns))["der"]
     assert der < 1e-3, f"step-by-step run differs from apply() (DER {der:.4f})"
 
+    # n_wk = frames of the mask pyannote actually used for e[c, k] (get_embeddings): the clean
+    # (non-overlapped) frames, or every active frame when there are too few clean ones.
     b = segmentations.data.astype(np.uint8)
-    others = np.stack(
-        [np.prod(np.delete(1 - b, k, axis=2), axis=2) for k in range(b.shape[2])], axis=2
-    )
-    n_wk = (b * others).sum(axis=1)
+    n_active = b.sum(axis=1)
+    n_clean = (b * (b.sum(axis=2, keepdims=True) < 2)).sum(axis=1)
+    if pipeline.embedding_exclude_overlap:
+        emb_model = pipeline._embedding
+        num_samples = window.duration * emb_model.sample_rate
+        min_num_frames = math.ceil(b.shape[1] * emb_model.min_num_samples / num_samples)
+        n_wk = np.where(n_clean > min_num_frames, n_clean, n_active)
+    else:
+        n_wk = n_active
+    # pyannote also embeds silent local speakers (empty mask -> meaningless vector, never
+    # clustered); the contract marks them NaN so `SpeakerEmbeddings.active` is reliable.
+    embeddings = embeddings.copy()
+    embeddings[n_active == 0] = np.nan
 
     return {
         "seg_soft": seg_soft.astype(np.float32),

@@ -3,8 +3,10 @@
 Output of Phases 2-3 (design doc §3.2-3.3, Key ideas 2-3):
 
 - ``e[c, k]``: 256-d embedding of local speaker k in window c, computed on clean speech
-  (NaN when the local speaker is inactive);
-- ``n_wk[c, k]``: number of clean-speech frames behind ``e[c, k]``;
+  (NaN when the local speaker is inactive, i.e. silent in the window: ``n_wk == 0``);
+- ``n_wk[c, k]``: number of frames of the mask actually used to compute ``e[c, k]``: the
+  clean-speech (non-overlapped) frames, or all active frames when there are too few clean ones
+  (``full_mask_fallback``, as pyannote 3.1 does). It is the weight of duration-weighted centroids;
 - ``pi_w[c, k]``: global cluster of local speaker k in window c (-1 = inactive / unassigned).
   pyannote 3.1 assigns each local speaker to its nearest centroid without constraint, so two
   local speakers of one window *may* share a cluster; the design (Key idea 3) makes it injective
@@ -50,6 +52,11 @@ class SpeakerEmbeddings(Contract):
         C, K, D = self.e.shape
         check_array(c, "n_wk", self.n_wk, shape=(C, K), kind="iu")
         check(bool((self.n_wk >= 0).all()), c, "`n_wk` must be >= 0")
+        check(
+            bool(~(self.active & (self.n_wk == 0)).any()),
+            c,
+            "a local speaker with `n_wk == 0` (silent) must have a NaN embedding",
+        )
         check((self.pi_w is None) == (self.mu_c is None), c, "`pi_w` and `mu_c` go together")
         if self.pi_w is None:
             return

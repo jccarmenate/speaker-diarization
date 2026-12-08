@@ -66,7 +66,7 @@ class MockContext:
     frame_duration: float
     frame_step: float
     embeddings: np.ndarray  # (C, K, D), NaN for inactive local speakers
-    n_wk: np.ndarray  # (C, K) clean-speech frames
+    n_wk: np.ndarray  # (C, K) frames of the mask used for each embedding
     hard_clusters: np.ndarray  # (C, K), -1 for inactive
     centroids: np.ndarray  # (N, D)
     turns: list[tuple[float, float, str]]  # pyannote diarization

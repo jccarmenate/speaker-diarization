@@ -13,6 +13,7 @@ comparing the PR with its base branch.
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import sys
 import time
@@ -51,7 +52,16 @@ def run(root: Path, slow: bool) -> dict:
             return fallback
         start = time.perf_counter()
         try:
-            result = fn(*args, **kw)
+            # copies: a block that edits its inputs in place must not leak into later stages
+            result = fn(*copy.deepcopy(args), **kw)
+            seconds = round(time.perf_counter() - start, 3)
+            if fallback is not None and not isinstance(result, type(fallback)):
+                raise TypeError(
+                    f"returned {type(result).__name__}, expected {type(fallback).__name__}"
+                )
+            result.validate()  # the in-memory output must satisfy its contract too
+            if check is not None:
+                row["check"], row["metric"] = check(result)
         except NotImplementedError:
             stages.append(row)
             return fallback
@@ -60,9 +70,7 @@ def run(root: Path, slow: bool) -> dict:
             traceback.print_exc()
             stages.append(row)
             return fallback
-        row |= {"status": "ok", "seconds": round(time.perf_counter() - start, 3)}
-        if check is not None:
-            row["check"], row["metric"] = check(result)
+        row |= {"status": "ok", "seconds": seconds}
         stages.append(row)
         return result
 

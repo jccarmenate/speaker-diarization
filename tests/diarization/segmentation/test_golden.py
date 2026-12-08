@@ -17,6 +17,7 @@ def test_reconstruct_matches_pyannote(sample, cfg):
     if turns is None:
         pytest.skip("reconstruct not implemented yet (#5)")
     assert isinstance(turns, Turns)
+    turns.validate()
     der = diarization_error(sample.turns, turns)["der"]
     assert der <= 0.02, f"DER vs pyannote 3.1 = {der:.2%}"
 
@@ -28,6 +29,7 @@ def test_exclusive_reconstruct_matches_pyannote(sample, cfg):
     if turns is None:
         pytest.skip("reconstruct not implemented yet (#5)")
     assert isinstance(turns, ExclusiveTurns)
+    turns.validate()
     der = diarization_error(sample.exclusive_turns, turns)["der"]
     assert der <= 0.02, f"DER vs pyannote 3.1 (exclusive) = {der:.2%}"
 
@@ -39,6 +41,7 @@ def test_segment_matches_pyannote(sample, cfg):
     if seg is None:
         pytest.skip("segment not implemented yet (#4)")
     assert isinstance(seg, Segmentation)
+    seg.validate()
     expected = sample.segmentation
     assert seg.s.shape == expected.s.shape
     assert np.mean(seg.b == expected.b) >= 0.99

@@ -17,6 +17,7 @@ def test_assign_speakers_with_oracle_words_and_turns(sample, cfg):
     if result is None:
         pytest.skip("assign_speakers not implemented yet (#11)")
     assert isinstance(result, Words) and len(result.words) == len(words.words)
+    result.validate()
     accuracy = attribution_accuracy(sample.reference_words, result)
     assert accuracy >= 0.9, f"word attribution accuracy = {accuracy:.2%}"
 
@@ -28,4 +29,6 @@ def test_assign_speakers_with_pyannote_turns(sample, cfg):
     )
     if result is None:
         pytest.skip("assign_speakers not implemented yet (#11)")
+    assert isinstance(result, Words)
+    result.validate()
     assert attribution_accuracy(sample.reference_words, result) >= 0.6

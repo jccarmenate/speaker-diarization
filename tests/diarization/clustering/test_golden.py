@@ -17,6 +17,7 @@ def test_cluster_matches_pyannote(sample, cfg):
     result = try_stage(cluster, unclustered, sample.segmentation, cfg("clustering"))
     if result is None:
         pytest.skip("cluster not implemented yet (#8)")
+    assert isinstance(result, SpeakerEmbeddings)
     result.validate()
     assert result.num_clusters == sample.embeddings.num_clusters
     agreement = partition_agreement(result.pi_w, sample.embeddings.pi_w)
@@ -29,6 +30,8 @@ def test_embed_matches_pyannote(sample, cfg):
     result = try_stage(embed, sample.audio, sample.segmentation, cfg("embeddings"))
     if result is None:
         pytest.skip("embed not implemented yet (#7)")
+    assert isinstance(result, SpeakerEmbeddings)
+    result.validate()
     expected = sample.embeddings
     both = result.active & expected.active
     a, b = result.e[both], expected.e[both]

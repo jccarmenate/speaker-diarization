@@ -55,6 +55,9 @@ def test_sample_is_consistent():
     assert emb.e.shape[:2] == seg.s.shape[0::2], (
         "embeddings must have one row per (window, local speaker)"
     )
+    n_active = seg.b.sum(axis=1)
+    assert (emb.active == (n_active > 0)).all(), "embedded = active in the segmentation"
+    assert (emb.n_wk <= n_active).all(), "`n_wk` counts frames of a mask inside the active frames"
     assert {t.speaker for t in s.turns.turns} <= {
         f"SPEAKER_{i:02d}" for i in range(emb.num_clusters)
     }
@@ -78,6 +81,15 @@ def test_embeddings_reject_cluster_out_of_range():
     pi_w[0, 0] = emb.num_clusters
     with pytest.raises(ContractError, match="must be in"):
         replace(emb, pi_w=pi_w).validate()
+
+
+def test_embeddings_reject_silent_speaker_with_embedding():
+    emb = SpeakerEmbeddings.load(SAMPLE_DIR)
+    e = emb.e.copy()
+    c, k = np.argwhere(emb.n_wk == 0)[0]
+    e[c, k] = 0.1
+    with pytest.raises(ContractError, match="silent"):
+        replace(emb, e=e).validate()
 
 
 def test_exclusive_turns_reject_overlap():
