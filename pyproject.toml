@@ -20,7 +20,7 @@ dependencies = [
 [project.optional-dependencies]
 # Heavy, per-block dependencies. Install what your block needs, or [all].
 audio = ["pydub", "imageio-ffmpeg", "torch", "torchaudio"]
-diarization = ["pyannote.audio>=3.1,<4", "torch>=2.1,<2.9", "torchaudio>=2.1,<2.9", "huggingface_hub<1.0"]  # P1, P2 (newer torchaudio/hf_hub break pyannote 3.x)
+diarization = ["pyannote.audio==3.4.0", "torch>=2.1,<2.9", "torchaudio>=2.1,<2.9", "huggingface_hub<1.0"]  # P1, P2 (mocks generated with 3.4.0; newer torchaudio/hf_hub break pyannote 3.x)
 asr = ["transformers", "torch", "torchaudio", "pydub", "imageio-ffmpeg", "noisereduce"]          # P3 (noisereduce: optional denoising)
 fusion = ["transformers", "torch"]                                                               # P4 (A1 BERT variant)
 attributes = ["scikit-learn", "praat-parselmouth", "librosa", "transformers", "torch"]           # P5
