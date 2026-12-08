@@ -98,6 +98,30 @@ def test_exclusive_turns_reject_overlap():
     Turns("x", [(0.0, 2.0, "A"), (1.0, 3.0, "B")]).validate()  # normal turns may overlap
 
 
+def test_exclusive_turns_adjacent_round_trip(tmp_path):
+    """Adjacent turns on the frame grid must reload without spurious 1 ms overlaps."""
+    # Known case: rounding start and duration separately gave end=1.068 > next start=1.067.
+    turns = ExclusiveTurns("x", [(0.03375, 1.0675, "A"), (1.0675, 3.0675, "B")])
+    ExclusiveTurns.load(turns.save(tmp_path / "known.rttm"))
+
+    rng = np.random.default_rng(0)
+    frame_step = 0.016875  # pyannote 3.4.0 segmentation-3.0
+    for i in range(50):
+        cuts = np.sort(rng.choice(100_000, 201, replace=False)) * frame_step
+        turns = ExclusiveTurns(
+            "x", [(a, b, f"S{j % 3}") for j, (a, b) in enumerate(zip(cuts, cuts[1:]))]
+        )
+        loaded = ExclusiveTurns.load(turns.save(tmp_path / f"{i}.rttm"))
+        assert len(loaded.turns) == 200
+        # no overlap beyond float noise (the old writer produced 1 ms overlaps)
+        assert all(n.start >= p.end - 1e-9 for p, n in zip(loaded.turns, loaded.turns[1:]))
+        np.testing.assert_allclose(
+            [(t.start, t.end) for t in loaded.turns],
+            [(t.start, t.end) for t in turns.turns],
+            atol=5e-4 + 1e-9,
+        )
+
+
 def test_words_must_be_sorted():
     words = Words.load(SAMPLE_DIR)
     with pytest.raises(ContractError, match="sorted"):

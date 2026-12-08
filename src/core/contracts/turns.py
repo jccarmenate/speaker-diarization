@@ -63,10 +63,17 @@ class Turns(Contract):
             check(bool(t.speaker) and " " not in t.speaker, c, f"invalid speaker label in {t}")
 
     def _write(self, path: Path) -> None:
-        lines = [
-            f"SPEAKER {self.uri} 1 {t.start:.3f} {t.duration:.3f} <NA> <NA> {t.speaker} <NA> <NA>"
-            for t in self.turns
-        ]
+        # Round start and end to milliseconds and derive the duration from them, so that
+        # start + duration on reload gives back the rounded end. Rounding start and duration
+        # separately can make a turn end 1 ms after the next one starts, which breaks
+        # ExclusiveTurns.load for adjacent turns.
+        lines = []
+        for t in self.turns:
+            start_ms, end_ms = round(t.start * 1000), round(t.end * 1000)
+            lines.append(
+                f"SPEAKER {self.uri} 1 {start_ms / 1000:.3f} {(end_ms - start_ms) / 1000:.3f}"
+                f" <NA> <NA> {t.speaker} <NA> <NA>"
+            )
         path.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
 
     @classmethod
