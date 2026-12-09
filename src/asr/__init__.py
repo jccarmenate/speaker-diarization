@@ -1,0 +1,28 @@
+"""P3 — ASR branch and audio preprocessing (owner: AmandaMedina17). Issues #9, #10.
+
+Public entry points of the block. Replace each ``NotImplementedError`` with your implementation
+(you can write it in other modules of this package and call it from here). Keep the signatures:
+the golden tests (tests/asr/) and the PR sample report call them.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from src.core.contracts import Audio, Turns, Words
+
+
+def preprocess(path: str | Path, config: dict) -> Audio:
+    """Any audio/video file -> mono 16 kHz :class:`Audio` (issue #9).
+
+    ``config`` is the ``preprocessing`` section of configs/pipeline.yaml.
+    """
+    raise NotImplementedError("P3 #9: preprocess")
+
+
+def transcribe(audio: Audio, turns: Turns, config: dict) -> Words:
+    """Whisper on the voice regions (``turns.speech_regions()``) + CTC alignment (issue #10).
+
+    ``config`` is the ``asr`` section of configs/pipeline.yaml.
+    """
+    raise NotImplementedError("P3 #10: transcribe")
