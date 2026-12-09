@@ -1,0 +1,18 @@
+{
+  "uri": "ami_sample",
+  "threshold": 0.5,
+  "mapping": {
+    "SPEAKER_00": {
+      "subject": "FEE016",
+      "score": 0.9
+    },
+    "SPEAKER_01": {
+      "subject": "MEO015",
+      "score": 0.9
+    },
+    "SPEAKER_02": {
+      "subject": "FEE013",
+      "score": 0.9
+    }
+  }
+}
