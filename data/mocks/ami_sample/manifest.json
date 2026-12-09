@@ -1,0 +1,14 @@
+{
+  "source": "AMI ES2004a Mix-Headset, 700-760 s (CC BY 4.0)",
+  "reference_rttm": "BUTSpeechFIT/AMI-diarization-setup only_words",
+  "pipeline": "pyannote/speaker-diarization-3.1",
+  "pyannote.audio": "3.4.0",
+  "num_reference_speakers": 4,
+  "num_pyannote_speakers": 3,
+  "pyannote_der_vs_reference": 0.2659,
+  "label_to_reference": {
+    "SPEAKER_00": "FEE016",
+    "SPEAKER_01": "MEO015",
+    "SPEAKER_02": "FEE013"
+  }
+}
