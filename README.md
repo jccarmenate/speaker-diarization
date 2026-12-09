@@ -13,6 +13,7 @@ Dado un audio o video, determinar **quién** dijo **qué**, **cuándo** y **dón
 | [`docs/presentation/`](docs/presentation/) | Presentación del marco teórico. |
 | [`src/`](src/) | Código: un paquete por bloque (`diarization/segmentation`, `diarization/clustering`, `asr`, `fusion`, `attributes`, `evaluation`) y los contratos compartidos en `core/contracts`. |
 | [`configs/`](configs/) | Parámetros del sistema (Tabla 2 del diseño). |
+| [`data/`](data/README.md) | Corpus, *splits* versionados y cómo descargarlos; guía de anotación y consentimiento en [`docs/data/`](docs/data/). |
 | [`tests/`](tests/) | Tests por módulo. |
 
 ## Cómo contribuir
