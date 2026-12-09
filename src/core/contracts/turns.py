@@ -8,6 +8,14 @@ Speaker turns as RTTM (``SPEAKER <uri> 1 <start> <duration> <NA> <NA> <speaker> 
 
 The union of all turns is the voice indicator V_f (Key idea 1): see :meth:`Turns.speech_regions`.
 The same classes hold reference (oracle) turns.
+
+Speaker labels of system turns: global cluster ``i`` (row ``i`` of ``SpeakerEmbeddings.mu_c``,
+value ``i`` in ``pi_w``) is labelled ``SPEAKER_{i:02d}``. P5 relies on this to find the centroid of
+each speaker. Labels are **not** renumbered: if a cluster ends up with no turns, its label is
+simply missing (e.g. ``SPEAKER_00`` and ``SPEAKER_02`` only). This differs from the last step of
+``pyannote``'s ``SpeakerDiarization.apply``, which renames the clusters that have turns to
+consecutive labels (and reorders its centroids to match). Because some clusters may have no turns,
+the speakers of a recording are :attr:`Turns.speakers`, not the rows of ``mu_c``.
 """
 
 from __future__ import annotations
@@ -60,6 +68,13 @@ class Turns(Contract):
         check(bool(self.uri) and " " not in self.uri, c, "`uri` must be a non-empty word")
         for t in self.turns:
             check(t.start >= 0 and t.end > t.start, c, f"invalid turn {t}")
+            # RTTM stores milliseconds (see _write): a turn that rounds to 0 ms would be written
+            # with duration 0.000 and then fail to load, so reject it here, at the producer.
+            check(
+                round(t.end * 1000) > round(t.start * 1000),
+                c,
+                f"turn shorter than 1 ms (RTTM resolution): {t}",
+            )
             check(bool(t.speaker) and " " not in t.speaker, c, f"invalid speaker label in {t}")
 
     def _write(self, path: Path) -> None:

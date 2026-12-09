@@ -71,6 +71,12 @@ class Segmentation(Contract):
         check(
             self.window_duration > 0 and self.window_step > 0, c, "window duration/step must be > 0"
         )
+        # window_starts and window_step describe the same grid: they must not contradict each other
+        check(
+            bool(np.allclose(np.diff(self.window_starts), self.window_step, atol=1e-6)),
+            c,
+            f"`window_starts` must advance by `window_step` ({self.window_step} s)",
+        )
         check(self.frame_duration > 0 and self.frame_step > 0, c, "frame duration/step must be > 0")
 
     def _write(self, path: Path) -> None:

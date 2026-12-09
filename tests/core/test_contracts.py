@@ -75,6 +75,19 @@ def test_segmentation_rejects_non_binary_b():
         replace(seg, b=seg.b * 2).validate()
 
 
+def test_segmentation_rejects_window_starts_inconsistent_with_step():
+    seg = Segmentation.load(SAMPLE_DIR)
+    with pytest.raises(ContractError, match="window_step"):
+        replace(seg, window_step=seg.window_step / 2).validate()
+
+
+def test_turns_reject_turn_shorter_than_rttm_resolution():
+    # 0.4 ms rounds to a 0 ms turn: it would be saved but fail to load
+    with pytest.raises(ContractError, match="shorter than 1 ms"):
+        Turns("x", [(1.0, 1.0004, "A")]).validate()
+    Turns("x", [(1.0, 1.001, "A")]).validate()  # 1 ms is fine
+
+
 def test_embeddings_reject_cluster_out_of_range():
     emb = SpeakerEmbeddings.load(SAMPLE_DIR)
     pi_w = emb.pi_w.copy()
