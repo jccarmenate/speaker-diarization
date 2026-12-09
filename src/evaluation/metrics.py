@@ -51,11 +51,12 @@ def diarization_error(reference: Turns, hypothesis: Turns) -> dict[str, float]:
     rows, cols = linear_sum_assignment(overlap, maximize=True)
 
     n_ref, n_hyp = ref.sum(0), hyp.sum(0)
+    matched = (ref[rows] & hyp[cols]).sum(0)  # mapped pairs active in each segment
     total = float(n_ref @ dur)
-    correct = float(overlap[rows, cols].sum())
+    correct = float(matched @ dur)
     miss = float(np.maximum(n_ref - n_hyp, 0) @ dur)
     fa = float(np.maximum(n_hyp - n_ref, 0) @ dur)
-    confusion = float(np.minimum(n_ref, n_hyp) @ dur) - correct
+    confusion = float((np.minimum(n_ref, n_hyp) - matched) @ dur)  # per segment: exact 0 if none
 
     # JER: 1 - |ref_k ∩ hyp_map(k)| / |ref_k ∪ hyp_map(k)|, mean over reference speakers.
     ref_time, hyp_time = ref @ dur, hyp @ dur
