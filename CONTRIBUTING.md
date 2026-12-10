@@ -118,7 +118,7 @@ emb.save("outputs/ES2004a")  # -> outputs/ES2004a/embeddings.npz
 | `SpeakerEmbeddings` | `embeddings.npz` | P2 → P1, P5 | `e` (C×K×256, NaN = inactive), `n_wk`, `pi_w` (−1 = inactive, not necessarily injective, see `is_injective()`), `mu_c` |
 | `Turns` | `turns.rttm` | P1 → P3, P4, P6 | RTTM; cluster *i* is labelled `SPEAKER_{i:02d}`; `speech_regions()` = V_f (P3's voice regions) |
 | `ExclusiveTurns` | `turns_exclusive.rttm` | P1 → P4, P6 | same, at most one speaker at a time (K_f ≤ 1) |
-| `Words` | `words.json` | P3 → P4 | `word`, `start`, `end`, `conf`, `speaker`; punctuation attached |
+| `Words` | `words.json` | P3 → P4 | `word`, `start`, `end`, `conf`, `interpolated`, `speaker`; punctuation attached |
 | `Attributes` | `attributes.json` | P5 → P6 | per-speaker distributions (sum to 1) + estimates |
 | `IdentityMap` | `identity_map.json` | P5 → P4, P6 | label → enrolled subject or `null`, score |
 

@@ -141,6 +141,16 @@ def test_words_must_be_sorted():
         replace(words, words=words.words[::-1]).validate()
 
 
+def test_words_interpolated_must_be_bool():
+    words = Words.load(SAMPLE_DIR)
+    assert not any(w.interpolated for w in words.words), "mock words come from the reference"
+    bad = [replace(words.words[0], interpolated="yes")] + words.words[1:]
+    with pytest.raises(ContractError, match="interpolated"):
+        replace(words, words=bad).validate()
+    ok = [replace(words.words[0], interpolated=True)] + words.words[1:]
+    replace(words, words=ok).validate()  # a real bool is fine
+
+
 def test_attribute_distributions_sum_to_one():
     attrs = Attributes.load(SAMPLE_DIR)
     speaker = next(iter(attrs.speakers.values()))

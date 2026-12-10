@@ -3,10 +3,14 @@
 ``words.json``::
 
     {"uri": "...", "language": "es",
-     "words": [{"word": "Okay.", "start": 1.20, "end": 1.45, "conf": 0.93, "speaker": null}, ...]}
+     "words": [{"word": "Okay.", "start": 1.20, "end": 1.45, "conf": 0.93,
+                "interpolated": false, "speaker": null}, ...]}
 
 - punctuation stays attached to the word (``"Okay."``): A1 needs sentence ends;
 - ``conf`` ∈ [0, 1] or null (reference words have no confidence);
+- ``interpolated`` is true when ``start``/``end`` do not come from the CTC forced alignment but were
+  estimated from the neighbouring words (e.g. numerals); its ``conf`` may then be null. Reference
+  words are always false. Files without the field load with the default (false);
 - ``speaker`` is null in ASR output and filled by the fusion (P4) or in the oracle reference;
 - words are sorted by start time.
 """
@@ -27,6 +31,7 @@ class Word:
     start: float
     end: float
     conf: float | None = None
+    interpolated: bool = False
     speaker: str | None = None
 
 
@@ -46,6 +51,7 @@ class Words(Contract):
         check(bool(self.uri), c, "`uri` is empty")
         check(bool(self.language), c, "`language` is empty")
         for i, w in enumerate(self.words):
+            check(isinstance(w.interpolated, bool), c, f"word {i}: `interpolated` must be a bool")
             check(bool(w.word.strip()), c, f"word {i} is empty")
             check(0 <= w.start <= w.end, c, f"word {i} {w.word!r}: invalid times {w.start}-{w.end}")
             check(w.conf is None or 0 <= w.conf <= 1, c, f"word {i}: conf must be in [0, 1]")
