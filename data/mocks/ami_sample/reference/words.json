@@ -1,0 +1,1806 @@
+{
+  "uri": "ami_sample",
+  "language": "en",
+  "words": [
+    {
+      "word": "a",
+      "start": 0.02,
+      "end": 0.08,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "cheapie",
+      "start": 0.08,
+      "end": 0.44,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "as",
+      "start": 0.44,
+      "end": 0.56,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "well,",
+      "start": 0.56,
+      "end": 1.35,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "Mm-hmm.",
+      "start": 1.09,
+      "end": 1.69,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "Yeah",
+      "start": 1.1,
+      "end": 1.42,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEE014"
+    },
+    {
+      "word": "so",
+      "start": 1.35,
+      "end": 1.51,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "uh.",
+      "start": 1.42,
+      "end": 1.88,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEE014"
+    },
+    {
+      "word": "that",
+      "start": 1.51,
+      "end": 1.69,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "might",
+      "start": 1.69,
+      "end": 1.81,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "have",
+      "start": 1.81,
+      "end": 1.92,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "had",
+      "start": 1.92,
+      "end": 2.06,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "something",
+      "start": 2.06,
+      "end": 2.26,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "to",
+      "start": 2.26,
+      "end": 2.38,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "do",
+      "start": 2.38,
+      "end": 2.48,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "with",
+      "start": 2.48,
+      "end": 2.62,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "it,",
+      "start": 2.62,
+      "end": 2.7,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "but",
+      "start": 2.7,
+      "end": 2.82,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "that",
+      "start": 2.82,
+      "end": 2.96,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "was",
+      "start": 2.96,
+      "end": 3.07,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "quite",
+      "start": 3.07,
+      "end": 3.32,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "good,",
+      "start": 3.32,
+      "end": 3.79,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "the",
+      "start": 3.79,
+      "end": 3.88,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "fact",
+      "start": 3.88,
+      "end": 4.09,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "that",
+      "start": 4.09,
+      "end": 4.19,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "you",
+      "start": 4.19,
+      "end": 4.29,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "could",
+      "start": 4.29,
+      "end": 4.72,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "Use",
+      "start": 5.18,
+      "end": 5.56,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEE014"
+    },
+    {
+      "word": "all",
+      "start": 5.56,
+      "end": 5.74,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEE014"
+    },
+    {
+      "word": "the",
+      "start": 5.74,
+      "end": 5.84,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEE014"
+    },
+    {
+      "word": "ones",
+      "start": 5.84,
+      "end": 6.12,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEE014"
+    },
+    {
+      "word": "You",
+      "start": 5.96,
+      "end": 6.09,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "didn't",
+      "start": 6.09,
+      "end": 6.32,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "at",
+      "start": 6.12,
+      "end": 6.18,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEE014"
+    },
+    {
+      "word": "the",
+      "start": 6.18,
+      "end": 6.25,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEE014"
+    },
+    {
+      "word": "same",
+      "start": 6.25,
+      "end": 6.48,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEE014"
+    },
+    {
+      "word": "have",
+      "start": 6.32,
+      "end": 6.63,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "time.",
+      "start": 6.48,
+      "end": 6.72,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEE014"
+    },
+    {
+      "word": "six",
+      "start": 6.63,
+      "end": 7.2,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "remote",
+      "start": 7.2,
+      "end": 7.51,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "controls",
+      "start": 7.51,
+      "end": 7.96,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "sitting",
+      "start": 7.96,
+      "end": 8.19,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "Right.",
+      "start": 8.07,
+      "end": 8.55,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "in",
+      "start": 8.19,
+      "end": 8.25,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "front",
+      "start": 8.25,
+      "end": 8.52,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "of",
+      "start": 8.52,
+      "end": 8.61,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "you.",
+      "start": 8.61,
+      "end": 8.91,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "Okay,",
+      "start": 8.61,
+      "end": 9.16,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEO015"
+    },
+    {
+      "word": "you",
+      "start": 9.16,
+      "end": 9.27,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEO015"
+    },
+    {
+      "word": "wanna",
+      "start": 9.27,
+      "end": 9.46,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEO015"
+    },
+    {
+      "word": "integrate",
+      "start": 9.46,
+      "end": 9.83,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEO015"
+    },
+    {
+      "word": "everything",
+      "start": 9.83,
+      "end": 10.15,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEO015"
+    },
+    {
+      "word": "into",
+      "start": 10.15,
+      "end": 10.35,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEO015"
+    },
+    {
+      "word": "one",
+      "start": 10.35,
+      "end": 10.65,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEO015"
+    },
+    {
+      "word": "like",
+      "start": 10.65,
+      "end": 10.93,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEO015"
+    },
+    {
+      "word": "Yeah,",
+      "start": 11.24,
+      "end": 12.85,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEE014"
+    },
+    {
+      "word": "Mm-hmm.",
+      "start": 11.88,
+      "end": 12.92,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "Okay.",
+      "start": 12.33,
+      "end": 12.72,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEO015"
+    },
+    {
+      "word": "'cause",
+      "start": 12.85,
+      "end": 13.07,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEE014"
+    },
+    {
+      "word": "My",
+      "start": 12.92,
+      "end": 13.1,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "you",
+      "start": 13.07,
+      "end": 13.24,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEE014"
+    },
+    {
+      "word": "experience",
+      "start": 13.1,
+      "end": 13.61,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "has",
+      "start": 13.61,
+      "end": 13.72,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "only",
+      "start": 13.72,
+      "end": 14.01,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "been",
+      "start": 14.01,
+      "end": 14.22,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "being",
+      "start": 14.22,
+      "end": 14.46,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "given",
+      "start": 14.46,
+      "end": 14.76,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "the",
+      "start": 14.76,
+      "end": 14.85,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "remote",
+      "start": 14.85,
+      "end": 15.16,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "control",
+      "start": 15.16,
+      "end": 15.56,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "with",
+      "start": 15.56,
+      "end": 15.77,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "the",
+      "start": 15.77,
+      "end": 15.88,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "object",
+      "start": 15.88,
+      "end": 16.31,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "I",
+      "start": 16.31,
+      "end": 16.45,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "buy,",
+      "start": 16.45,
+      "end": 17.17,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "not",
+      "start": 17.17,
+      "end": 17.5,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "doing",
+      "start": 17.5,
+      "end": 17.73,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "any",
+      "start": 17.73,
+      "end": 17.91,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "tampering",
+      "start": 17.91,
+      "end": 18.3,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "with",
+      "start": 18.3,
+      "end": 18.44,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "it",
+      "start": 18.44,
+      "end": 18.51,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "and",
+      "start": 18.51,
+      "end": 18.62,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "programming,",
+      "start": 18.62,
+      "end": 19.26,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "using",
+      "start": 19.26,
+      "end": 19.55,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "it",
+      "start": 19.55,
+      "end": 19.64,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "to",
+      "start": 19.64,
+      "end": 19.73,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "programme",
+      "start": 19.73,
+      "end": 20.35,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "T_V_",
+      "start": 20.35,
+      "end": 20.66,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "and",
+      "start": 20.66,
+      "end": 20.81,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "uh",
+      "start": 20.81,
+      "end": 20.95,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "uh",
+      "start": 20.95,
+      "end": 21.13,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "videos",
+      "start": 21.13,
+      "end": 21.51,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "and",
+      "start": 21.51,
+      "end": 21.62,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "things.",
+      "start": 21.62,
+      "end": 22.44,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "But",
+      "start": 22.44,
+      "end": 22.59,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "basically",
+      "start": 22.59,
+      "end": 23.1,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "on,",
+      "start": 23.1,
+      "end": 23.37,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "off,",
+      "start": 23.37,
+      "end": 23.71,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "volume",
+      "start": 23.71,
+      "end": 24.08,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "up",
+      "start": 24.08,
+      "end": 24.29,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "and",
+      "start": 24.29,
+      "end": 24.42,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "down,",
+      "start": 24.42,
+      "end": 25.21,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "channel",
+      "start": 25.21,
+      "end": 25.56,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "one,",
+      "start": 25.56,
+      "end": 25.76,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "two,",
+      "start": 25.76,
+      "end": 25.99,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "th",
+      "start": 25.99,
+      "end": 26.08,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "that",
+      "start": 26.08,
+      "end": 26.49,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "basic",
+      "start": 26.49,
+      "end": 26.98,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "functions,",
+      "start": 26.98,
+      "end": 27.68,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "Mm.",
+      "start": 27.67,
+      "end": 28.16,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "I",
+      "start": 27.68,
+      "end": 27.73,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "don't",
+      "start": 27.73,
+      "end": 27.85,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "think",
+      "start": 27.85,
+      "end": 28.11,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "I",
+      "start": 28.11,
+      "end": 28.17,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "could",
+      "start": 28.17,
+      "end": 28.33,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "go",
+      "start": 28.33,
+      "end": 28.46,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "any",
+      "start": 28.46,
+      "end": 28.62,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "further",
+      "start": 28.62,
+      "end": 29.01,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "with",
+      "start": 29.01,
+      "end": 29.17,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "it",
+      "start": 29.17,
+      "end": 30.5,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "than",
+      "start": 30.5,
+      "end": 30.65,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "that,",
+      "start": 30.65,
+      "end": 31.34,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "so,",
+      "start": 31.34,
+      "end": 31.43,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "I",
+      "start": 31.43,
+      "end": 32.38,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "suppose",
+      "start": 32.38,
+      "end": 32.55,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "it's",
+      "start": 32.55,
+      "end": 32.66,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "got",
+      "start": 32.66,
+      "end": 32.75,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "to",
+      "start": 32.75,
+      "end": 32.86,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "be",
+      "start": 32.86,
+      "end": 33.23,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "something",
+      "start": 33.23,
+      "end": 33.52,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "usable",
+      "start": 33.52,
+      "end": 33.84,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "by",
+      "start": 33.84,
+      "end": 33.97,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "someone",
+      "start": 33.97,
+      "end": 34.3,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "like",
+      "start": 34.3,
+      "end": 34.44,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "me",
+      "start": 34.44,
+      "end": 34.58,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "as",
+      "start": 34.58,
+      "end": 34.72,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "well.",
+      "start": 34.72,
+      "end": 36.05,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "Yeah,",
+      "start": 34.98,
+      "end": 35.33,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "the",
+      "start": 35.33,
+      "end": 35.43,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "main",
+      "start": 35.43,
+      "end": 35.77,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "that's",
+      "start": 35.77,
+      "end": 36.0,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "the",
+      "start": 36.0,
+      "end": 36.11,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "main",
+      "start": 36.11,
+      "end": 36.46,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "stuff",
+      "start": 36.46,
+      "end": 36.77,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "anyway,",
+      "start": 36.77,
+      "end": 37.3,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "Mm-hmm.",
+      "start": 37.29,
+      "end": 37.67,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "I",
+      "start": 37.3,
+      "end": 37.37,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "mean",
+      "start": 37.37,
+      "end": 38.69,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "and",
+      "start": 38.69,
+      "end": 38.79,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "you",
+      "start": 38.79,
+      "end": 38.88,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "don't",
+      "start": 38.88,
+      "end": 39.2,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "want",
+      "start": 39.2,
+      "end": 39.41,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "to",
+      "start": 39.41,
+      "end": 39.62,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "I",
+      "start": 39.62,
+      "end": 39.71,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "hate",
+      "start": 39.71,
+      "end": 40.59,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "I",
+      "start": 40.59,
+      "end": 40.78,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "hate",
+      "start": 40.78,
+      "end": 41.05,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "looking",
+      "start": 41.05,
+      "end": 41.39,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "at",
+      "start": 41.39,
+      "end": 41.92,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "a",
+      "start": 41.92,
+      "end": 42.01,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "control",
+      "start": 42.01,
+      "end": 42.96,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "and",
+      "start": 42.96,
+      "end": 43.15,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "seeing",
+      "start": 43.15,
+      "end": 43.78,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "a",
+      "start": 43.78,
+      "end": 43.86,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "million",
+      "start": 43.86,
+      "end": 44.36,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "tiny",
+      "start": 44.36,
+      "end": 44.68,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "little",
+      "start": 44.68,
+      "end": 44.88,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "buttons",
+      "start": 44.88,
+      "end": 45.32,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "with",
+      "start": 45.32,
+      "end": 45.47,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "tiny",
+      "start": 45.47,
+      "end": 45.81,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "little",
+      "start": 45.81,
+      "end": 46.05,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "words",
+      "start": 46.05,
+      "end": 46.5,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "Mm.",
+      "start": 46.42,
+      "end": 46.84,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "saying",
+      "start": 46.5,
+      "end": 46.7,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "what",
+      "start": 46.7,
+      "end": 46.84,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "they",
+      "start": 46.84,
+      "end": 46.92,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "all",
+      "start": 46.92,
+      "end": 47.08,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "do",
+      "start": 47.08,
+      "end": 47.37,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "and",
+      "start": 47.37,
+      "end": 47.54,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "just",
+      "start": 47.54,
+      "end": 48.67,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "Yeah.",
+      "start": 47.66,
+      "end": 47.95,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEE014"
+    },
+    {
+      "word": "sitting",
+      "start": 48.67,
+      "end": 48.95,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "there",
+      "start": 48.95,
+      "end": 49.13,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "searching",
+      "start": 49.13,
+      "end": 49.63,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "for",
+      "start": 49.63,
+      "end": 49.72,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "the",
+      "start": 49.72,
+      "end": 49.8,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "teletext",
+      "start": 49.8,
+      "end": 50.41,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "Mm.",
+      "start": 49.82,
+      "end": 50.81,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "button",
+      "start": 50.41,
+      "end": 50.72,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "or",
+      "start": 50.72,
+      "end": 50.85,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "And",
+      "start": 50.81,
+      "end": 51.16,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "something",
+      "start": 50.85,
+      "end": 51.23,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "symbols",
+      "start": 51.16,
+      "end": 51.7,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "like",
+      "start": 51.23,
+      "end": 51.41,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "that.",
+      "start": 51.41,
+      "end": 51.76,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "that",
+      "start": 51.7,
+      "end": 51.8,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "you",
+      "start": 51.8,
+      "end": 51.9,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "don't",
+      "start": 51.9,
+      "end": 52.11,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "necessarily",
+      "start": 52.11,
+      "end": 52.69,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "Yeah.",
+      "start": 52.59,
+      "end": 52.95,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "understand,",
+      "start": 52.69,
+      "end": 53.44,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "symbols",
+      "start": 53.44,
+      "end": 53.85,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "you're",
+      "start": 53.85,
+      "end": 53.96,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "meant",
+      "start": 53.96,
+      "end": 54.17,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "to",
+      "start": 54.17,
+      "end": 54.3,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "understand",
+      "start": 54.3,
+      "end": 54.82,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "that",
+      "start": 54.82,
+      "end": 54.93,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "you",
+      "start": 54.93,
+      "end": 55.01,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "don't.",
+      "start": 55.01,
+      "end": 55.29,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE016"
+    },
+    {
+      "word": "So",
+      "start": 55.18,
+      "end": 55.36,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEO015"
+    },
+    {
+      "word": "simplification",
+      "start": 55.36,
+      "end": 56.2,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEO015"
+    },
+    {
+      "word": "Um.",
+      "start": 55.68,
+      "end": 55.92,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "of",
+      "start": 56.2,
+      "end": 56.29,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEO015"
+    },
+    {
+      "word": "symbols",
+      "start": 56.29,
+      "end": 56.68,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEO015"
+    },
+    {
+      "word": "you",
+      "start": 56.68,
+      "end": 56.83,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEO015"
+    },
+    {
+      "word": "could",
+      "start": 56.83,
+      "end": 57.04,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEO015"
+    },
+    {
+      "word": "think",
+      "start": 57.04,
+      "end": 57.52,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEO015"
+    },
+    {
+      "word": "When",
+      "start": 57.43,
+      "end": 57.71,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "of.",
+      "start": 57.52,
+      "end": 58.06,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "MEO015"
+    },
+    {
+      "word": "they're",
+      "start": 57.71,
+      "end": 59.07,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "when",
+      "start": 59.07,
+      "end": 59.22,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "you've",
+      "start": 59.22,
+      "end": 59.35,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "got",
+      "start": 59.35,
+      "end": 59.5,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "the",
+      "start": 59.5,
+      "end": 59.57,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    },
+    {
+      "word": "main",
+      "start": 59.57,
+      "end": 59.99,
+      "conf": null,
+      "interpolated": false,
+      "speaker": "FEE013"
+    }
+  ]
+}

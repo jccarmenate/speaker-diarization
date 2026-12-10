@@ -99,22 +99,92 @@ At the end of each milestone a PR `develop → main` titled `release: M1 indepen
 
 This is what lets everyone work in parallel from day one.
 
-- Every artifact exchanged between blocks has a contract in `src/core/contracts/`: a typed schema, `load_*`/`save_*` functions, a validator and a **mock generator**.
-- Mocks live in `data/mocks/<recording>/` and come from pyannote 3.1 or the oracle reference, so they are realistic.
-- **Read your inputs only through the contract loaders**, from the path given in `configs/pipeline.yaml`. Each input has `source: mock | real`. Integration (M2) just flips it to `real`.
+### 5.1 Contracts
 
-| Contract | Producer → consumers | Mock you start from |
-|---|---|---|
-| Audio (WAV mono 16 kHz) | P3 → all | preprocessed sample |
-| Segmentation `segmentation.npz` (`s`, `b` C×589×3, window starts, frame step) | P1 → P2, P3 | pyannote 3.1 segmentation, or R3 from the RTTM |
-| Embeddings & clustering `embeddings.npz` (`e` C×3×256, `n_wk`, `pi_w`, `mu_c`) | P2 → P1, P5 | pyannote 3.1 embeddings/clusters, or R4 oracle `pi_w` |
-| Turns RTTM (normal + exclusive) | P1 → P4, P6 | reference RTTM / pyannote output |
-| Words `words.json` (`word`, `start`, `end`, `conf`, punctuation kept) | P3 → P4 | reference words (R5) / WhisperX |
-| Attributes `attributes.json` (per-speaker probability distributions) | P5 → P6 | — |
-| Speaker identity map `identity_map.json` | P5 → P4, P6 | — |
-| Config `configs/pipeline.yaml` (Table 2 parameters) | all → P6 | — |
+Every artifact exchanged between blocks is a class in `src/core/contracts/` with the same interface: `validate()`, `save(path)`, `load(path)` and a registered `make_mock`. **Never read or write these files by hand**: `load` validates on read, `save` validates on write, so a format error fails at the boundary between blocks.
 
-**Changing a contract:** open an issue with the *Contract change* template, then a PR labelled `type:contract-change` that updates schema + mock generator + `data/mocks` + contract tests. It needs the approval of **every consumer** listed above (GitHub only enforces one; the rest is our rule). Never change a format silently inside your module.
+```python
+from src.core.contracts import Segmentation, SpeakerEmbeddings
+
+seg = Segmentation.load("data/mocks/ami_sample")  # a folder or a file path
+emb = SpeakerEmbeddings(e=e, n_wk=n_wk, pi_w=pi_w, mu_c=mu_c)
+emb.save("outputs/ES2004a")  # -> outputs/ES2004a/embeddings.npz
+```
+
+| Contract (class) | File | Producer → consumers | Key content |
+|---|---|---|---|
+| `Audio` | `audio.wav` | P3 → all | mono 16 kHz float32 |
+| `Segmentation` | `segmentation.npz` | P1 → P2 | `s`, `b` (C×F×K), window starts, frame timing |
+| `SpeakerEmbeddings` | `embeddings.npz` | P2 → P1, P5 | `e` (C×K×256, NaN = inactive), `n_wk`, `pi_w` (−1 = inactive, not necessarily injective, see `is_injective()`), `mu_c` |
+| `Turns` | `turns.rttm` | P1 → P3, P4, P6 | RTTM; cluster *i* is labelled `SPEAKER_{i:02d}`; `speech_regions()` = V_f (P3's voice regions) |
+| `ExclusiveTurns` | `turns_exclusive.rttm` | P1 → P4, P6 | same, at most one speaker at a time (K_f ≤ 1) |
+| `ClusterScores` | `cluster_scores.npz` | P1 → P4 | S(f, c) from the probabilities `s` on the global frame grid (T × N), column c ↔ `SPEAKER_{c:02d}`; `coverage` = windows per frame |
+| `Words` | `words.json` | P3 → P4 | `word`, `start`, `end`, `conf`, `interpolated`, `speaker`; punctuation attached |
+| `Attributes` | `attributes.json` | P5 → P6 | per-speaker distributions (sum to 1) + estimates |
+| `IdentityMap` | `identity_map.json` | P5 → P4, P6 | label → enrolled subject or `null`, score |
+
+Artifacts of one recording live in a folder named after the recording (`outputs/<uri>/`).
+
+### 5.2 Mocks
+
+`data/mocks/ami_sample/` holds one valid artifact per contract for a 60 s clip of AMI ES2004a (4 speakers, CC BY 4.0), produced by **pyannote 3.1** (segmentation, embeddings, clusters, turns) or the **oracle reference** (words = R5, attributes and identities from corpus metadata). It also has `reference/` (true turns, words with speaker, speaker metadata) and `golden/` (pyannote's speaker count and discrete diarization).
+
+They are committed, so you just `git pull`. Only whoever changes a contract regenerates them:
+
+```bash
+pip install -e ".[diarization]"      # + Hugging Face access to pyannote/segmentation-3.0 and speaker-diarization-3.1
+python scripts/make_mocks.py         # runs pyannote 3.1 once and calls every contract's make_mock
+```
+
+### 5.3 Entry points, golden tests and the sample report
+
+Each block exposes fixed entry points in its package `__init__.py` (stubs raising `NotImplementedError` until implemented):
+
+| Block | Entry points |
+|---|---|
+| P1 `src/diarization/segmentation` | `segment(audio, config) -> Segmentation`, `reconstruct(segmentation, embeddings, config, exclusive=False) -> Turns` |
+| P2 `src/diarization/clustering` | `embed(audio, segmentation, config) -> SpeakerEmbeddings`, `cluster(embeddings, segmentation, config) -> SpeakerEmbeddings` |
+| P3 `src/asr` | `preprocess(path, config) -> Audio`, `transcribe(audio, turns, config) -> Words` |
+| P4 `src/fusion` | `assign_speakers(words, turns, exclusive_turns, config) -> Words` |
+| P5 `src/attributes` | `estimate_attributes(...) -> Attributes`, `match_identities(...) -> IdentityMap` |
+
+`config` is your block's section of `configs/pipeline.yaml`. Keep the signatures; write the implementation in other modules of your package if you like.
+
+- **Golden tests** (`tests/<block>/test_golden.py`) call your entry point on the mock inputs and compare with pyannote 3.1 or the reference (e.g. *your `cluster` must reproduce pyannote's `pi_w`*). They are skipped while you still have a stub and start checking you the moment you implement it. Numpy-only stages run in CI on every PR; stages that need model weights are `slow`.
+- **Sample report** (`python scripts/sample_report.py`): runs the whole chain, using your code where it exists and mocks elsewhere, and prints each stage's check plus the end-to-end DER against the AMI reference. CI posts it as a comment on every PR, with the difference against `develop`.
+
+### 5.4 Example: implementing a block
+
+Melissa (P2) implements clustering (#8):
+
+```bash
+git switch develop && git pull
+git switch -c feat/8-centroid-ahc
+pytest tests/diarization/clustering        # SKIPPED: cluster not implemented yet (#8)
+```
+
+She writes `src/diarization/clustering/ahc.py` and calls it from the stub:
+
+```python
+def cluster(embeddings, segmentation, config):
+    pi_w, mu_c = centroid_ahc(
+        embeddings.e, threshold=config["threshold"], min_cluster_size=config["min_cluster_size"]
+    )
+    return SpeakerEmbeddings(e=embeddings.e, n_wk=embeddings.n_wk, pi_w=pi_w, mu_c=mu_c)
+```
+
+```bash
+pytest tests/diarization/clustering        # FAILED: pi_w agreement with pyannote 3.1 = 82% -> fix -> PASSED
+python scripts/sample_report.py            # cluster ✅ 100 %, end-to-end DER
+git commit -m "feat(clust): add centroid-linkage AHC"
+git push -u origin HEAD                    # open PR -> develop, body "Closes #8"
+```
+
+On the PR, CI runs lint and tests (including her golden test) and comments the sample report: `cluster ✅ pi_w agreement 100 %`. Aixa reviews it, it is squash-merged and #8 closes. Nobody waited for anyone: she used pyannote's embeddings as input, and when P1/P2's real outputs exist (M2) only `sources:` in the YAML changes.
+
+### 5.5 Changing a contract
+
+Open an issue with the *Contract change* template, then a PR labelled `type:contract-change` that updates the class, its `make_mock`, the regenerated `data/mocks` and the contract tests. It needs the approval of **every consumer** (GitHub only enforces one; the rest is our rule). Never change a format silently inside your module.
 
 ## 6. Configuration
 
@@ -144,6 +214,7 @@ All tunable parameters (design doc, Table 2) live in `configs/pipeline.yaml`, on
 | `pr-title.yml` | PRs | Conventional Commits title |
 | `labeler.yml` | PRs | `block:Px` / `type:contract-change` labels from changed paths |
 | `close-linked-issues.yml` | PR merged into `develop` | Closes `Closes #N` issues |
-| `integration.yml` | manual / weekly | `pytest -m slow` with real models (needs the `HF_TOKEN` secret) |
+| `sample-report.yml` | PRs touching `src/`, `configs/`, `data/mocks/` | Comments the sample report (per-stage checks, DER) vs the base branch |
+| `integration.yml` | manual / weekly | `pytest -m slow` + full sample report with real models (needs the `HF_TOKEN` secret) |
 
 Branch rules and repository settings are in [`.github/rulesets/README.md`](.github/rulesets/README.md) (applied by the repo owner).

@@ -1,10 +1,50 @@
-preprocessing:
+# Pipeline configuration (design doc, Table 2). One section per block; each owner edits only theirs.
+# Reference values = pyannote 3.1 / design doc defaults. P6's random search overrides them from here.
+
+# Where each stage reads its inputs (CONTRIBUTING.md §5):
+#   mock -> the contract artifact in `sample_dir` (pyannote 3.1 output or oracle reference)
+#   real -> the output of the producer block's code
+# Integration (M2) = switching these to `real`, one edge at a time.
+sample_dir: data/mocks/ami_sample
+sources:
+  audio: mock          # P3 preprocessing
+  segmentation: mock   # P1 -> P2
+  embeddings: mock     # P2 -> P1, P5
+  turns: mock          # P1 -> P3, P4, P6
+  cluster_scores: mock # P1 -> P4 (A1)
+  words: mock          # P3 -> P4
+  attributes: mock     # P5 -> P6
+  identity: mock       # P5 -> P4, P6
+
+preprocessing:         # P3
   sample_rate: 16000  # Target sampling rate in Hz (16 kHz mono waveform)
   channels: 1         # Number of audio channels (1 = mono)
   noise_reduction:
     enabled: false    # Optional noise reduction toggle (evaluated experimentally, e.g., with MUSAN)
 
-asr:
+segmentation:          # P1
+  model: pyannote/segmentation-3.0
+  window_duration_s: 10.0
+  window_step_s: 1.0           # search 0.5-2.0
+
+embeddings:            # P2
+  model: pyannote/wespeaker-voxceleb-resnet34-LM
+  exclude_overlap: true        # clean-speech mask
+  full_mask_fallback: true     # use the full mask when clean speech is too short
+
+clustering:            # P2
+  linkage: centroid            # centroid | average | ward (A2)
+  threshold: 0.7045654963945799  # delta, search 0.5-1.0
+  min_cluster_size: 12         # search 4-20
+  num_speakers: null           # R1: known K (null = estimated)
+  centroid_weighting: uniform  # uniform | duration (Key idea 2)
+
+reconstruction:        # P1
+  border_discard: 0.0          # fraction of window border ignored for K_f; pyannote 3.1 uses 0.0 (warm_up), the design doc says 0.1 -> search 0.0-0.2
+  min_duration_off_s: 0.0      # pyannote 3.1 value (applied on the final turns); search 0.0-0.5
+  min_duration_on_s: 0.0       # own variant: pyannote always uses 0.0
+
+asr:                   # P3
   language: "es"                                              # Target transcription language code (Spanish)
   whisper_model: "openai/whisper-medium"                      # Pretrained multilingual Whisper encoder-decoder model
   decoding: "greedy"                                          # Decoding strategy: "greedy" or "beam_5" (beam search)
@@ -13,3 +53,16 @@ asr:
   min_region_gap_s: 0.3                                       # Minimum silence gap (tau_sep) in seconds before splitting speech regions
   ctc_model: "jonatasgrosman/wav2vec2-large-xlsr-53-spanish"  # CTC-finetuned wav2vec 2.0 model for forced word alignment in Spanish
   interpolation_fallback: "linear_neighbors"                  # Fallback strategy to estimate timestamps for unaligned words (e.g., numerals)
+
+fusion:                # P4
+  use_exclusive: true          # resolve overlaps with the exclusive turns
+  tolerance_s: 0.0             # temporal tolerance when intersecting words and turns
+
+attributes:            # P5
+  probe: logistic              # logistic | svm | mlp
+  l2: 1.0                      # lambda, log-scale search
+  hidden_size: 128             # MLP only
+  centroid_weighting: uniform  # uniform | duration
+
+identity:              # P5
+  threshold: 0.5               # minimum score to assign an enrolled subject
