@@ -58,6 +58,11 @@ def test_sample_is_consistent():
     n_active = seg.b.sum(axis=1)
     assert (emb.active == (n_active > 0)).all(), "embedded = active in the segmentation"
     assert (emb.n_wk <= n_active).all(), "`n_wk` counts frames of a mask inside the active frames"
+    scores = s.cluster_scores
+    assert scores.num_clusters == emb.num_clusters, "one ClusterScores column per cluster"
+    assert set(s.turns.speakers) <= set(scores.labels), "turn labels name ClusterScores columns"
+    assert abs(scores.frame_step - seg.frame_step) < 1e-9
+    assert scores.coverage.max() <= round(seg.window_duration / seg.window_step)
     assert {t.speaker for t in s.turns.turns} <= {
         f"SPEAKER_{i:02d}" for i in range(emb.num_clusters)
     }

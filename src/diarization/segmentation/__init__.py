@@ -7,7 +7,14 @@ the golden tests (tests/diarization/segmentation/) and the PR sample report call
 
 from __future__ import annotations
 
-from src.core.contracts import Audio, ExclusiveTurns, Segmentation, SpeakerEmbeddings, Turns
+from src.core.contracts import (
+    Audio,
+    ClusterScores,
+    ExclusiveTurns,
+    Segmentation,
+    SpeakerEmbeddings,
+    Turns,
+)
 
 
 def segment(audio: Audio, config: dict) -> Segmentation:
@@ -30,3 +37,14 @@ def reconstruct(
     ``config`` is the ``reconstruction`` section of configs/pipeline.yaml.
     """
     raise NotImplementedError("P1 #5: reconstruct")
+
+
+def score_clusters(
+    segmentation: Segmentation, embeddings: SpeakerEmbeddings, config: dict
+) -> ClusterScores:
+    """Step 2 of the reconstruction, S(f, c) from the probabilities ``s`` (issue #5; used by A1, #23).
+
+    Column c is cluster c of ``embeddings`` (``SPEAKER_{c:02d}``); see :class:`ClusterScores`.
+    ``config`` is the ``reconstruction`` section of configs/pipeline.yaml.
+    """
+    raise NotImplementedError("P1 #5: score_clusters")

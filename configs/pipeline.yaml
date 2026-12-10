@@ -11,6 +11,7 @@ sources:
   segmentation: mock   # P1 -> P2
   embeddings: mock     # P2 -> P1, P5
   turns: mock          # P1 -> P3, P4, P6
+  cluster_scores: mock # P1 -> P4 (A1)
   words: mock          # P3 -> P4
   attributes: mock     # P5 -> P6
   identity: mock       # P5 -> P4, P6

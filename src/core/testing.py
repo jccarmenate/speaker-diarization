@@ -19,6 +19,7 @@ from .config import ROOT
 from .contracts import (
     Attributes,
     Audio,
+    ClusterScores,
     ExclusiveTurns,
     IdentityMap,
     Segmentation,
@@ -43,6 +44,7 @@ class Sample:
     embeddings: SpeakerEmbeddings
     turns: Turns
     exclusive_turns: ExclusiveTurns
+    cluster_scores: ClusterScores
     words: Words
     attributes: Attributes
     identity: IdentityMap
@@ -58,6 +60,7 @@ def load_sample(path: str | Path = SAMPLE_DIR) -> Sample:
         embeddings=SpeakerEmbeddings.load(path),
         turns=Turns.load(path),
         exclusive_turns=ExclusiveTurns.load(path),
+        cluster_scores=ClusterScores.load(path),
         words=Words.load(path),
         attributes=Attributes.load(path),
         identity=IdentityMap.load(path),

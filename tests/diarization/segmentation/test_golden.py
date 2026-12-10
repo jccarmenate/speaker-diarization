@@ -7,9 +7,9 @@ import numpy as np
 import pytest
 from scipy.optimize import linear_sum_assignment
 
-from src.core.contracts import ExclusiveTurns, Segmentation, Turns
+from src.core.contracts import ClusterScores, ExclusiveTurns, Segmentation, Turns
 from src.core.testing import diarization_error, try_stage
-from src.diarization.segmentation import reconstruct, segment
+from src.diarization.segmentation import reconstruct, score_clusters, segment
 
 
 def check_labels(turns: Turns, expected: Turns, step: float = 0.01) -> None:
@@ -75,3 +75,19 @@ def test_segment_matches_pyannote(sample, cfg):
     assert seg.s.shape == expected.s.shape
     assert np.mean(seg.b == expected.b) >= 0.99
     assert np.abs(seg.s - expected.s).max() <= 0.05
+
+
+def test_score_clusters_matches_reference(sample, cfg):
+    """S(f, c) from s and pi_w equals the reference on pyannote's grid (#5, for A1 #23)."""
+    scores = try_stage(
+        score_clusters, sample.segmentation, sample.embeddings, cfg("reconstruction")
+    )
+    if scores is None:
+        pytest.skip("score_clusters not implemented yet (#5)")
+    assert isinstance(scores, ClusterScores)
+    scores.validate()
+    expected = sample.cluster_scores
+    assert scores.scores.shape == expected.scores.shape
+    assert np.array_equal(scores.coverage, expected.coverage)
+    assert abs(scores.frame_start - expected.frame_start) < 1e-6
+    assert np.abs(scores.scores - expected.scores).max() <= 1e-3

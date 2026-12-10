@@ -27,6 +27,8 @@ MARKER = "<!-- sample-report -->"
 
 def run(root: Path, slow: bool) -> dict:
     sys.path.insert(0, str(root))
+    import numpy as np
+
     from src.asr import transcribe
     from src.core.config import load_config, section
     from src.core.contracts import SpeakerEmbeddings
@@ -137,6 +139,22 @@ def run(root: Path, slow: bool) -> dict:
         check=lambda r: (
             "DER vs pyannote exclusive",
             diarization_error(sample.exclusive_turns, r)["der"],
+        ),
+    )
+    stage(
+        "score_clusters",
+        "Bazan49",
+        5,
+        segmentation.score_clusters,
+        seg,
+        clustered,
+        section(config, "reconstruction"),
+        fallback=sample.cluster_scores,
+        check=lambda r: (
+            "S(f, c) within 1e-3 of the reference",
+            float(np.mean(np.abs(r.scores - sample.cluster_scores.scores) <= 1e-3))
+            if r.scores.shape == sample.cluster_scores.scores.shape
+            else 0.0,
         ),
     )
     # --- P3 ASR (models; the committed sample is English) ---------------------------------------
