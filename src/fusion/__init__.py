@@ -9,6 +9,8 @@ from __future__ import annotations
 from src.core.contracts import ExclusiveTurns, IdentityMap, Turns, Words
 
 from .assignment import assign_speakers as _assign_speakers
+from .style import SpeakerStyle
+from .style import speech_style as _speech_style
 from .transcript import format_script, group_utterances
 
 
@@ -30,3 +32,11 @@ def script_transcript(words: Words, identity: IdentityMap | None = None) -> str:
     ``identity`` (P5, optional) replaces the anonymous labels by the enrolled subjects' names.
     """
     return format_script(group_utterances(words), identity)
+
+
+def speech_style(words: Words, turns: Turns, config: dict) -> dict[str, SpeakerStyle]:
+    """Style and fluency features per speaker: speaking time, turns, interruptions, words per
+    minute and pauses (#11). ``words`` are the assigned words; ``config`` is the ``fusion``
+    section. See :mod:`src.fusion.style`.
+    """
+    return _speech_style(words, turns, config)

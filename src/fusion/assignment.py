@@ -28,6 +28,7 @@ class FusionConfig:
 
     use_exclusive: bool = True
     tolerance_s: float = 0.0
+    min_pause_s: float = 0.25  # used by the style features (src/fusion/style.py)
 
     @classmethod
     def from_dict(cls, config: dict | None) -> FusionConfig:
@@ -38,6 +39,8 @@ class FusionConfig:
         cfg = cls(**config)
         if cfg.tolerance_s < 0:
             raise ValueError("fusion.tolerance_s must be >= 0")
+        if cfg.min_pause_s <= 0:
+            raise ValueError("fusion.min_pause_s must be > 0")
         return cfg
 
 
