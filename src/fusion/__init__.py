@@ -1,13 +1,14 @@
 """P4 — Word-speaker fusion and A1 (owner: LianetSoto). Issues #11, #12, #23.
 
-Public entry points of the block. Replace each ``NotImplementedError`` with your implementation
-(you can write it in other modules of this package and call it from here). Keep the signatures:
-the golden tests (tests/fusion/) and the PR sample report call them.
+Public entry points of the block. Keep the signatures: the golden tests (tests/fusion/) and the PR
+sample report call them. The implementation lives in the other modules of this package.
 """
 
 from __future__ import annotations
 
 from src.core.contracts import ExclusiveTurns, Turns, Words
+
+from .assignment import assign_speakers as _assign_speakers
 
 
 def assign_speakers(
@@ -15,6 +16,7 @@ def assign_speakers(
 ) -> Words:
     """Assign each word to a speaker: max temporal intersection, nearest turn, exclusive mode (#11).
 
-    Returns the same words with ``speaker`` filled. ``config`` is the ``fusion`` section.
+    Returns the same words, in the same order, with ``speaker`` filled (``None`` only if there are
+    no turns). ``config`` is the ``fusion`` section. See :mod:`src.fusion.assignment`.
     """
-    raise NotImplementedError("P4 #11: assign_speakers")
+    return _assign_speakers(words, turns, exclusive_turns, config)
