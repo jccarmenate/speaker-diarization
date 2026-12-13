@@ -1,7 +1,9 @@
 """Fast tests of the audio preprocessing (issue #9): synthetic files, numpy/scipy/soundfile only."""
 
 import importlib.util
+import shutil
 import subprocess
+import sys
 
 import numpy as np
 import pytest
@@ -117,6 +119,16 @@ def test_undecodable_file_raises(tmp_path):
     path = tmp_path / "not_audio.wav"
     path.write_text("this is not audio")
     with pytest.raises(RuntimeError, match="not_audio"):
+        preprocess(path, NO_NOISE_REDUCTION)
+
+
+def test_undecodable_file_without_ffmpeg_names_the_file(tmp_path, monkeypatch):
+    """Same as CI, where ffmpeg is not installed: the error says which file and how to fix it."""
+    monkeypatch.setitem(sys.modules, "imageio_ffmpeg", None)  # makes the import fail
+    monkeypatch.setattr(shutil, "which", lambda name: None)
+    path = tmp_path / "not_audio.wav"
+    path.write_text("this is not audio")
+    with pytest.raises(RuntimeError, match="not_audio.*ffmpeg was not found"):
         preprocess(path, NO_NOISE_REDUCTION)
 
 

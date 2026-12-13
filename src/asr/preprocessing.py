@@ -99,7 +99,10 @@ def recording_uri(path: Path) -> str:
 
 def _decode_with_ffmpeg(path: Path) -> tuple[np.ndarray, int]:
     """Decode with ffmpeg to a temporary float WAV (original rate and channels) and read it."""
-    ffmpeg = ffmpeg_executable()
+    try:
+        ffmpeg = ffmpeg_executable()
+    except RuntimeError as error:
+        raise RuntimeError(f"preprocess: cannot decode {path}: {error}") from error
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "decoded.wav"
         cmd = [ffmpeg, "-nostdin", "-loglevel", "error", "-y", "-i", str(path)]
@@ -121,7 +124,7 @@ def ffmpeg_executable() -> str:
         exe = shutil.which("ffmpeg")
         if exe is None:
             raise RuntimeError(
-                "preprocess: this format needs ffmpeg; install the asr extra "
+                "soundfile cannot read it and ffmpeg was not found; install the asr extra "
                 '(pip install -e ".[asr]") or put ffmpeg on PATH'
             ) from None
         return exe
