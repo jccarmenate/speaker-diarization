@@ -39,7 +39,7 @@ def preprocess_file(path: str | Path, config: dict) -> Audio:
     path = Path(path)
     if not path.is_file():
         raise FileNotFoundError(f"preprocess: {path} does not exist")
-    
+
     data, sample_rate = load_audio(path)
     waveform = resample(to_mono(data), sample_rate, SAMPLE_RATE)
 
@@ -58,7 +58,7 @@ def load_audio(path: Path) -> tuple[np.ndarray, int]:
         data, sample_rate = sf.read(path, dtype="float32", always_2d=True)
     except RuntimeError:  # soundfile.LibsndfileError: format not supported by libsndfile
         return _decode_with_ffmpeg(path)
-    
+
     return data, int(sample_rate)
 
 
