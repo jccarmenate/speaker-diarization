@@ -6,9 +6,10 @@ sample report call them. The implementation lives in the other modules of this p
 
 from __future__ import annotations
 
-from src.core.contracts import ExclusiveTurns, Turns, Words
+from src.core.contracts import ExclusiveTurns, IdentityMap, Turns, Words
 
 from .assignment import assign_speakers as _assign_speakers
+from .transcript import format_script, group_utterances
 
 
 def assign_speakers(
@@ -20,3 +21,12 @@ def assign_speakers(
     no turns). ``config`` is the ``fusion`` section. See :mod:`src.fusion.assignment`.
     """
     return _assign_speakers(words, turns, exclusive_turns, config)
+
+
+def script_transcript(words: Words, identity: IdentityMap | None = None) -> str:
+    """Script-style transcript of the assigned words: one ``[start → end] SPEAKER: "text"`` line
+    per run of consecutive words of the same speaker (#11). See :mod:`src.fusion.transcript`.
+
+    ``identity`` (P5, optional) replaces the anonymous labels by the enrolled subjects' names.
+    """
+    return format_script(group_utterances(words), identity)
