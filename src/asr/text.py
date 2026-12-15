@@ -1,4 +1,4 @@
-"""Text normalisation and word error rate for transcripts (P3, issue #10; design doc §4, eq. 9).
+"""Text normalisation and word error rate for transcripts.
 
 WER = (S + D + I) / N is computed on *normalised* text, so that differences that are not
 recognition errors do not count:

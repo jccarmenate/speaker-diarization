@@ -1,4 +1,4 @@
-"""Fast tests of the text normalisation and the WER (issue #10)."""
+"""Fast tests of the text normalisation and the WER."""
 
 import pytest
 
