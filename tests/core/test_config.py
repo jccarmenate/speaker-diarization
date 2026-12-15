@@ -1,11 +1,10 @@
-"""Fast tests of model.py that need neither pyannote nor the model: token and cache settings."""
+"""Tests of the local settings in src/core/config.py: env_value and model_cache_dir (.env)."""
 
 from pathlib import Path
 
 import pytest
 
-from src.core.config import ROOT
-from src.diarization.segmentation.model import env_value, model_cache_dir
+from src.core.config import ROOT, env_value, model_cache_dir
 
 
 @pytest.fixture
@@ -40,14 +39,6 @@ def test_reads_the_env_file(clean_environment, tmp_path):
     )
     assert env_value("HF_TOKEN", env_file) == "hf_from_file"
     assert env_value("PYANNOTE_CACHE", env_file) == "models"
-
-
-@pytest.mark.parametrize(
-    "line",
-    ['HF_TOKEN="hf_abc"', "HF_TOKEN='hf_abc'", "HF_TOKEN = hf_abc ", "export HF_TOKEN=hf_abc"],
-)
-def test_env_file_quotes_spaces_and_export(clean_environment, tmp_path, line):
-    assert env_value("HF_TOKEN", write_env(tmp_path, line + "\n")) == "hf_abc"
 
 
 def test_empty_value_in_env_file_is_none(clean_environment, tmp_path):

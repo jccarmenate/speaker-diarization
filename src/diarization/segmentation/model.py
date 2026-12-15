@@ -6,7 +6,8 @@ so the fast tests (CI, no models) can import this package without them.
 Reference: pyannote 3.4.0, ``pyannote/audio/core/model.py`` (``Model.from_pretrained``,
 ``Model.receptive_field``) and ``pyannote/audio/core/inference.py`` (``Inference.infer``).
 
-Two settings, each read from the environment or else from the project's ``.env`` (``env_value``):
+Two settings, each read from the environment or else from the project's ``.env``
+(``env_value`` and ``model_cache_dir`` in ``src/core/config.py``):
 
 - ``HF_TOKEN``: Hugging Face token. If missing, the one saved by ``huggingface-cli login`` is used.
 - ``PYANNOTE_CACHE``: folder for downloaded models (a relative path is taken from the project
@@ -15,51 +16,11 @@ Two settings, each read from the environment or else from the project's ``.env``
 
 from __future__ import annotations
 
-import os
-from pathlib import Path
 from typing import Any
 
 import numpy as np
 
-from src.core.config import ROOT
-
-ENV_FILE = ROOT / ".env"
-
-
-def env_value(key: str, env_file: Path = ENV_FILE) -> str | None:
-    """Value of the setting ``key``, wherever each person keeps it.
-
-    1. the environment variable ``key`` (e.g. set by GitHub in integration.yml, or in the terminal);
-    2. the ``key=...`` line of the project's ``.env`` file;
-    3. ``None`` if it is in neither.
-    """
-    # 1. environment variable
-    value = os.environ.get(key)
-    if value:
-        return value
-
-    # 2. .env file: look for the line key=..., ignoring comments and surrounding quotes
-    if env_file.is_file():
-        for line in env_file.read_text().splitlines():
-            name, _, value = line.partition("=")
-            if name.strip().removeprefix("export ").strip() == key:
-                return value.strip().strip("\"'") or None
-
-    # 3. not defined
-    return None
-
-
-def model_cache_dir(env_file: Path = ENV_FILE) -> Path | None:
-    """Folder where models are looked for and, if missing, downloaded: ``PYANNOTE_CACHE``.
-
-    A relative path is taken from the project root (``models`` -> ``<project>/models``).
-    ``None`` if it is not defined: then pyannote uses its default, ``~/.cache/torch/pyannote``.
-    """
-    path = env_value("PYANNOTE_CACHE", env_file)
-    if path is None:
-        return None
-    path = Path(path).expanduser()
-    return path if path.is_absolute() else ROOT / path
+from src.core.config import env_value, model_cache_dir
 
 
 def load_model(name: str) -> Any:
