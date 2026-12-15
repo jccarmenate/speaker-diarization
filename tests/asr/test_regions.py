@@ -54,6 +54,31 @@ def test_invalid_parameters():
         speech_regions(turns((0, 1)), min_gap=-1, max_duration=30)
     with pytest.raises(ValueError):
         speech_regions(turns((0, 1)), min_gap=0.3, max_duration=0)
+    with pytest.raises(ValueError, match="min_duration"):
+        speech_regions(turns((0, 1)), min_gap=0.3, max_duration=30, min_duration=31)
+
+
+def test_short_region_joins_the_nearest_neighbour():
+    # 0.5 s region at 10.0: 2 s from the previous region, 1 s from the next one
+    regions = speech_regions(turns((0, 8), (10, 10.5), (11.5, 15)), 0.3, 30, min_duration=1.0)
+    assert regions == [(0, 8), (10, 15)]
+
+
+def test_short_region_is_kept_if_no_neighbour_fits():
+    regions = speech_regions(turns((0, 29.8), (30.5, 31)), 0.3, 30, min_duration=1.0)
+    assert regions == [(0, 29.8), (30.5, 31)]
+
+
+def test_short_regions_join_until_long_enough():
+    regions = speech_regions(
+        turns((0, 0.3), (1, 1.3), (2, 2.3), (9, 12)), 0.3, 30, min_duration=1.0
+    )
+    assert regions == [(0, 2.3), (9, 12)]
+
+
+def test_zero_min_duration_changes_nothing():
+    spans = [(0, 0.2), (5, 5.1), (9, 12)]
+    assert speech_regions(turns(*spans), 0.3, 30, min_duration=0.0) == spans
 
 
 @pytest.mark.parametrize("which", ["reference_turns", "turns"])
