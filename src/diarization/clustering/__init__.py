@@ -7,19 +7,42 @@ the golden tests (tests/diarization/clustering/) and the PR sample report call t
 
 from __future__ import annotations
 
+import math
+
 import numpy as np
 
 from src.core.contracts import Audio, Segmentation, SpeakerEmbeddings
 
-from . import ahc
+from . import ahc, embeddings
 
 
 def embed(audio: Audio, segmentation: Segmentation, config: dict) -> SpeakerEmbeddings:
     """Phase 2: clean-speech masks + WeSpeaker ResNet34 -> ``e`` and ``n_wk`` (issue #7).
 
-    Returns embeddings without ``pi_w``/``mu_c``. ``config`` is the ``embeddings`` section.
+    Returns embeddings without ``pi_w``/``mu_c``. ``config`` is the ``embeddings`` section
+    (``model``, ``exclude_overlap``, ``full_mask_fallback``; see :mod:`.embeddings`).
     """
-    raise NotImplementedError("P2 #7: embed")
+    model = embeddings.load_model(config["model"])
+    window_samples = math.floor(segmentation.window_duration * audio.sample_rate)
+    f_min = embeddings.min_num_frames(
+        segmentation.num_frames, window_samples, embeddings.min_num_samples(model)
+    )
+    masks, n_wk, compute = embeddings.embedding_masks(
+        segmentation.b,
+        f_min,
+        exclude_overlap=bool(config.get("exclude_overlap", True)),
+        full_mask_fallback=bool(config.get("full_mask_fallback", True)),
+    )
+    e = embeddings.run_model(
+        model,
+        audio.waveform,
+        audio.sample_rate,
+        segmentation.window_starts,
+        segmentation.window_duration,
+        masks,
+        compute,
+    )
+    return SpeakerEmbeddings(e=e, n_wk=n_wk)
 
 
 def cluster(
