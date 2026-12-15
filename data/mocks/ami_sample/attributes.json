@@ -1,0 +1,81 @@
+{
+  "uri": "ami_sample",
+  "calibrated": true,
+  "speakers": {
+    "SPEAKER_00": {
+      "distributions": {
+        "sex": {
+          "female": 0.9,
+          "male": 0.1
+        },
+        "age_group": {
+          "teens": 0.066667,
+          "twenties": 0.066667,
+          "thirties": 0.6,
+          "fourties": 0.066667,
+          "fifties": 0.066667,
+          "sixties": 0.066667,
+          "seventies": 0.066667
+        },
+        "accent": {
+          "English": 0.7,
+          "Hindi": 0.15,
+          "other": 0.15
+        }
+      },
+      "estimates": {
+        "age_years": 38.0
+      }
+    },
+    "SPEAKER_01": {
+      "distributions": {
+        "sex": {
+          "female": 0.1,
+          "male": 0.9
+        },
+        "age_group": {
+          "teens": 0.066667,
+          "twenties": 0.066667,
+          "thirties": 0.6,
+          "fourties": 0.066667,
+          "fifties": 0.066667,
+          "sixties": 0.066667,
+          "seventies": 0.066667
+        },
+        "accent": {
+          "English": 0.15,
+          "Hindi": 0.7,
+          "other": 0.15
+        }
+      },
+      "estimates": {
+        "age_years": 30.0
+      }
+    },
+    "SPEAKER_02": {
+      "distributions": {
+        "sex": {
+          "female": 0.9,
+          "male": 0.1
+        },
+        "age_group": {
+          "teens": 0.066667,
+          "twenties": 0.6,
+          "thirties": 0.066667,
+          "fourties": 0.066667,
+          "fifties": 0.066667,
+          "sixties": 0.066667,
+          "seventies": 0.066667
+        },
+        "accent": {
+          "English": 0.7,
+          "Hindi": 0.15,
+          "other": 0.15
+        }
+      },
+      "estimates": {
+        "age_years": 20.0
+      }
+    }
+  }
+}

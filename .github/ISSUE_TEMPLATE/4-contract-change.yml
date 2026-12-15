@@ -9,9 +9,11 @@ body:
       label: Contract
       options:
         - Audio (P3 -> all)
-        - Segmentation (P1 -> P2, P3)
+        - Segmentation (P1 -> P2)
         - Embeddings & clustering (P2 -> P1, P5)
-        - Turns RTTM (P1 -> P4, P6)
+        - Turns RTTM (P1 -> P3, P4, P6)
+        - Exclusive turns RTTM (P1 -> P4, P6)
+        - Cluster scores (P1 -> P4)
         - Words (P3 -> P4)
         - Attributes (P5 -> P6)
         - Speaker identity map (P5 -> P4, P6)
