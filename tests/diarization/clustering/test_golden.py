@@ -22,6 +22,10 @@ def test_cluster_matches_pyannote(sample, cfg):
     assert result.num_clusters == sample.embeddings.num_clusters
     agreement = partition_agreement(result.pi_w, sample.embeddings.pi_w)
     assert agreement >= 0.95, f"pi_w agreement with pyannote 3.1 = {agreement:.2%}"
+    if cfg("clustering").get("assignment", "nearest") == "nearest":
+        # the reference configuration reproduces pyannote exactly, labels included
+        assert np.array_equal(result.pi_w, sample.embeddings.pi_w)
+        assert np.allclose(result.mu_c, sample.embeddings.mu_c, atol=1e-5)
 
 
 @pytest.mark.slow
