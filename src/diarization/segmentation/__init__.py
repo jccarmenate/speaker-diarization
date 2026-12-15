@@ -8,7 +8,6 @@ the golden tests (tests/diarization/segmentation/) and the PR sample report call
 from __future__ import annotations
 
 from src.core.contracts import (
-    Audio,
     ClusterScores,
     ExclusiveTurns,
     Segmentation,
@@ -16,13 +15,9 @@ from src.core.contracts import (
     Turns,
 )
 
+from .local_segmentation import segment
 
-def segment(audio: Audio, config: dict) -> Segmentation:
-    """Phase 1: sliding-window powerset segmentation -> ``s`` and ``b`` (issue #4).
-
-    ``config`` is the ``segmentation`` section of configs/pipeline.yaml.
-    """
-    raise NotImplementedError("P1 #4: segment")
+__all__ = ["reconstruct", "score_clusters", "segment"]
 
 
 def reconstruct(

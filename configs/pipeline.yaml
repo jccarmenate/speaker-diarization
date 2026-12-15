@@ -36,6 +36,7 @@ clustering:            # P2
   min_cluster_size: 12         # search 4-20
   num_speakers: null           # R1: known K (null = estimated)
   centroid_weighting: uniform  # uniform | duration (Key idea 2)
+  assignment: nearest          # nearest (pyannote 3.1) | hungarian (Key idea 3: injective per window)
 
 reconstruction:        # P1
   border_discard: 0.0          # fraction of window border ignored for K_f; pyannote 3.1 uses 0.0 (warm_up), the design doc says 0.1 -> search 0.0-0.2
