@@ -6,7 +6,7 @@ How the six of us work in parallel without waiting for each other. Read it once 
 
 | Block | Owner | Folder | Review pair |
 |---|---|---|---|
-| P1 Segmentation and reconstruction | @Bazan49 | `src/diarization/segmentation/` | @MaureenSales |
+| P1 Segmentation and reconstruction | @Bazan49 | `src/diarization/segmentation/`, `src/diarization/reconstruction/` | @MaureenSales |
 | P2 Embeddings and clustering | @MaureenSales | `src/diarization/clustering/` | @Bazan49 |
 | P3 ASR branch (and audio preprocessing) | @AmandaMedina17 | `src/asr/` | @LianetSoto |
 | P4 Word–speaker fusion and A1 | @LianetSoto | `src/fusion/` | @AmandaMedina17 |
@@ -142,7 +142,8 @@ Each block exposes fixed entry points in its package `__init__.py` (stubs raisin
 
 | Block | Entry points |
 |---|---|
-| P1 `src/diarization/segmentation` | `segment(audio, config) -> Segmentation`, `reconstruct(segmentation, embeddings, config, exclusive=False) -> Turns` |
+| P1 `src/diarization/segmentation` | `segment(audio, config) -> Segmentation` |
+| P1 `src/diarization/reconstruction` | `reconstruct(segmentation, embeddings, config, exclusive=False) -> Turns`, `score_clusters(segmentation, embeddings, config) -> ClusterScores` |
 | P2 `src/diarization/clustering` | `embed(audio, segmentation, config) -> SpeakerEmbeddings`, `cluster(embeddings, segmentation, config) -> SpeakerEmbeddings` |
 | P3 `src/asr` | `preprocess(path, config) -> Audio`, `transcribe(audio, turns, config) -> Words` |
 | P4 `src/fusion` | `assign_speakers(words, turns, exclusive_turns, config) -> Words` |

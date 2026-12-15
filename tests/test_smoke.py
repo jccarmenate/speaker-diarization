@@ -12,6 +12,7 @@ MODULES = [
     "src.core.contracts",
     "src.diarization.segmentation",
     "src.diarization.clustering",
+    "src.diarization.reconstruction",
     "src.asr",
     "src.fusion",
     "src.attributes",

@@ -39,7 +39,7 @@ def run(root: Path, slow: bool) -> dict:
         partition_agreement,
         word_error_rate,
     )
-    from src.diarization import clustering, segmentation
+    from src.diarization import clustering, reconstruction, segmentation
     from src.fusion import assign_speakers
 
     config = load_config(root / "configs" / "pipeline.yaml")
@@ -127,7 +127,7 @@ def run(root: Path, slow: bool) -> dict:
         "reconstruct",
         "Bazan49",
         5,
-        segmentation.reconstruct,
+        reconstruction.reconstruct,
         seg,
         clustered,
         section(config, "reconstruction"),
@@ -138,7 +138,7 @@ def run(root: Path, slow: bool) -> dict:
         "reconstruct (exclusive)",
         "Bazan49",
         5,
-        segmentation.reconstruct,
+        reconstruction.reconstruct,
         seg,
         clustered,
         section(config, "reconstruction"),
@@ -153,7 +153,7 @@ def run(root: Path, slow: bool) -> dict:
         "score_clusters",
         "Bazan49",
         5,
-        segmentation.score_clusters,
+        reconstruction.score_clusters,
         seg,
         clustered,
         section(config, "reconstruction"),
