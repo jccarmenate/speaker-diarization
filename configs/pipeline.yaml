@@ -44,13 +44,15 @@ reconstruction:        # P1
   min_duration_on_s: 0.0       # own variant: pyannote always uses 0.0
 
 asr:                   # P3
-  language: "es"                                              # Target transcription language code (Spanish)
+  language: "es"                                              # Transcription language code, fixed when known; null = detected by Whisper on the longest region
   whisper_model: "openai/whisper-medium"                      # Pretrained multilingual Whisper encoder-decoder model
-  decoding: "greedy"                                          # Decoding strategy: "greedy" or "beam_5" (beam search)
-  beam_size: 5                                                # Beam width used when beam search decoding is enabled
+  beam_size: 1                                                # Decoding: 1 = greedy, 5 = beam search with 5 beams (compared in the WER report)
   max_region_duration_s: 30.0                                 # Maximum speech region length in seconds (Whisper context window); longer regions are split
   min_region_gap_s: 0.3                                       # tau_sep: speech regions separated by less than this (s) are merged, up to max_region_duration_s
-  ctc_model: "jonatasgrosman/wav2vec2-large-xlsr-53-spanish"  # CTC-finetuned wav2vec 2.0 model for forced word alignment in Spanish
+  min_region_duration_s: 1.0                                  # regions shorter than this (s) are joined to their nearest neighbour (0 = off); AMI sample, greedy: WER 21.4% -> 19.5%
+  ctc_model:                                                  # CTC-finetuned wav2vec 2.0 model per language, for the forced word alignment
+    es: "jonatasgrosman/wav2vec2-large-xlsr-53-spanish"
+    en: "facebook/wav2vec2-base-960h"                         # the committed AMI sample is English
   interpolation_fallback: "linear_neighbors"                  # Fallback strategy to estimate timestamps for unaligned words (e.g., numerals)
 
 fusion:                # P4

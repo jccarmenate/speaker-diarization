@@ -12,6 +12,7 @@ from pathlib import Path
 from src.core.contracts import Audio, Turns, Words
 
 from .preprocessing import preprocess_file
+from .transcription import transcribe_audio
 
 
 def preprocess(path: str | Path, config: dict) -> Audio:
@@ -24,8 +25,9 @@ def preprocess(path: str | Path, config: dict) -> Audio:
 
 
 def transcribe(audio: Audio, turns: Turns, config: dict) -> Words:
-    """Whisper on the voice regions (``turns.speech_regions()``) + CTC alignment (issue #10).
+    """Whisper on the voice regions (``turns.speech_regions()``) + CTC alignment.
 
     ``config`` is the ``asr`` section of configs/pipeline.yaml.
+    See :mod:`src.asr.transcription` for the steps.
     """
-    raise NotImplementedError("P3 #10: transcribe")
+    return transcribe_audio(audio, turns, config)
