@@ -1,5 +1,6 @@
 <!-- Title: Conventional Commits, e.g. `feat(clust): add centroid-linkage AHC`. It becomes the squash commit on develop. -->
 
+<!-- `Closes #N`, or `Part of #N` if this PR does not finish the issue. The issue's labels and milestone are copied to the PR. -->
 Closes #
 
 ## What

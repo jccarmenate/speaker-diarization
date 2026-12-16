@@ -213,7 +213,7 @@ All tunable parameters (design doc, Table 2) live in `configs/pipeline.yaml`, on
 | `ci.yml` | PRs and pushes to `develop`/`main` | ruff lint + format check; fast and contract tests (no model downloads) |
 | `pr-title.yml` | PRs | Conventional Commits title |
 | `labeler.yml` | PRs | `block:Px` / `type:contract-change` labels from changed paths |
-| `close-linked-issues.yml` | PR merged into `develop` | Closes `Closes #N` issues |
+| `pr-issue-sync.yml` | PRs | Copies the labels and milestone of the issue in `Closes #N` / `Part of #N` to the PR; warns if there is none |
 | `sample-report.yml` | PRs touching `src/`, `configs/`, `data/mocks/` | Comments the sample report (per-stage checks, DER) vs the base branch |
 | `integration.yml` | manual / weekly | `pytest -m slow` + full sample report with real models (needs the `HF_TOKEN` secret) |
 
