@@ -65,3 +65,17 @@ attributes:            # P5
 
 identity:              # P5
   threshold: 0.5               # minimum score to assign an enrolled subject
+
+evaluation:            # P6 (src/evaluation/harness.py)
+  seed: 0
+  budget: 50                   # configurations per system: equal budget for every system compared
+  bootstrap: 1000              # resamples by recording for the CIs
+  alpha: 0.05                  # significance level (Holm-corrected)
+  search_space:                # dotted key -> uniform | int | log: [low, high] or choice: [...]
+    segmentation.window_step_s: {uniform: [0.5, 2.0]}
+    clustering.threshold: {uniform: [0.5, 1.0]}
+    clustering.min_cluster_size: {int: [4, 20]}
+    clustering.linkage: {choice: [centroid, average, ward]}
+    clustering.centroid_weighting: {choice: [uniform, duration]}
+    reconstruction.border_discard: {uniform: [0.0, 0.2]}
+    reconstruction.min_duration_off_s: {uniform: [0.0, 0.5]}
