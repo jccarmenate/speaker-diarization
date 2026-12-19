@@ -1,4 +1,4 @@
-"""Entry points of the reconstruction (phase 4, #5): from the windows to the whole recording.
+"""Entry points of the reconstruction (end of phase 3, #5): from the windows to the whole recording.
 
 - :func:`reconstruct` returns the speaker turns, who talks from when to when (``Turns``, or
   ``ExclusiveTurns`` with at most one speaker at a time). Used by P3, P4 and P6.
