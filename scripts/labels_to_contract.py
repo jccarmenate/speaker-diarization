@@ -38,7 +38,7 @@ def convert(labels: Path, language: str = "es") -> tuple[Turns, Words]:
         t = start
         for token in tokens:
             step = (end - start) * len(token) / total
-            words.append(Word(token, round(t, 3), round(t + step, 3), None, speaker))
+            words.append(Word(token, round(t, 3), round(t + step, 3), speaker=speaker))
             t += step
     return Turns(uri, turns), Words(uri, language, sorted(words, key=lambda w: (w.start, w.end)))
 
