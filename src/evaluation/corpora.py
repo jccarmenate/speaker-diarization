@@ -117,7 +117,7 @@ def _ami_words(folder: Path, uri: str, agents: dict[str, str]) -> Words:
             if w.get("punc") or not text or w.get("starttime") is None:
                 continue
             out.append(
-                Word(text, float(w.get("starttime")), float(w.get("endtime")), None, speaker)
+                Word(text, float(w.get("starttime")), float(w.get("endtime")), speaker=speaker)
             )
     return Words(uri, "en", sorted(out, key=lambda w: (w.start, w.end)))
 
