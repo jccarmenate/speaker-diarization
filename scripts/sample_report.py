@@ -39,7 +39,7 @@ def run(root: Path, slow: bool) -> dict:
         partition_agreement,
         word_error_rate,
     )
-    from src.diarization import clustering, segmentation
+    from src.diarization import clustering, reconstruction, segmentation
     from src.fusion import assign_speakers
 
     config = load_config(root / "configs" / "pipeline.yaml")
@@ -88,7 +88,14 @@ def run(root: Path, slow: bool) -> dict:
         needs_models=True,
         check=lambda r: ("`b` agreement vs pyannote", float((r.b == sample.segmentation.b).mean())),
     )
+
     # --- P2 embeddings (models) + clustering ----------------------------------------------------
+    def min_cosine(r):
+        both = r.active & sample.embeddings.active
+        a, b = r.e[both], sample.embeddings.e[both]
+        cos = np.sum(a * b, -1) / (np.linalg.norm(a, axis=-1) * np.linalg.norm(b, axis=-1))
+        return "min cosine of `e` vs pyannote", float(cos.min()) if len(cos) else float("nan")
+
     emb = stage(
         "embed",
         "MaureenSales",
@@ -99,6 +106,7 @@ def run(root: Path, slow: bool) -> dict:
         section(config, "embeddings"),
         fallback=SpeakerEmbeddings(e=sample.embeddings.e, n_wk=sample.embeddings.n_wk),
         needs_models=True,
+        check=min_cosine,
     )
     clustered = stage(
         "cluster",
@@ -119,7 +127,7 @@ def run(root: Path, slow: bool) -> dict:
         "reconstruct",
         "Bazan49",
         5,
-        segmentation.reconstruct,
+        reconstruction.reconstruct,
         seg,
         clustered,
         section(config, "reconstruction"),
@@ -130,7 +138,7 @@ def run(root: Path, slow: bool) -> dict:
         "reconstruct (exclusive)",
         "Bazan49",
         5,
-        segmentation.reconstruct,
+        reconstruction.reconstruct,
         seg,
         clustered,
         section(config, "reconstruction"),
@@ -145,7 +153,7 @@ def run(root: Path, slow: bool) -> dict:
         "score_clusters",
         "Bazan49",
         5,
-        segmentation.score_clusters,
+        reconstruction.score_clusters,
         seg,
         clustered,
         section(config, "reconstruction"),

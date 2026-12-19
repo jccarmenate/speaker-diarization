@@ -16,11 +16,9 @@ sources:
   attributes: mock     # P5 -> P6
   identity: mock       # P5 -> P4, P6
 
-preprocessing:         # P3
-  sample_rate: 16000  # Target sampling rate in Hz (16 kHz mono waveform)
-  channels: 1         # Number of audio channels (1 = mono)
+preprocessing:         # P3 (output is always mono 16 kHz: fixed by the Audio contract, not tunable)
   noise_reduction:
-    enabled: false    # Optional noise reduction toggle (evaluated experimentally, e.g., with MUSAN)
+    enabled: false    # Optional noise reduction (noisereduce); experimental factor, evaluated with MUSAN (no; yes)
 
 segmentation:          # P1
   model: pyannote/segmentation-3.0
@@ -38,6 +36,7 @@ clustering:            # P2
   min_cluster_size: 12         # search 4-20
   num_speakers: null           # R1: known K (null = estimated)
   centroid_weighting: uniform  # uniform | duration (Key idea 2)
+  assignment: nearest          # nearest (pyannote 3.1) | hungarian (Key idea 3: injective per window)
 
 reconstruction:        # P1
   border_discard: 0.0          # fraction of window border ignored for K_f; pyannote 3.1 uses 0.0 (warm_up), the design doc says 0.1 -> search 0.0-0.2
@@ -49,8 +48,8 @@ asr:                   # P3
   whisper_model: "openai/whisper-medium"                      # Pretrained multilingual Whisper encoder-decoder model
   decoding: "greedy"                                          # Decoding strategy: "greedy" or "beam_5" (beam search)
   beam_size: 5                                                # Beam width used when beam search decoding is enabled
-  max_region_duration_s: 30.0                                 # Maximum merged speech region duration in seconds (Whisper context window)
-  min_region_gap_s: 0.3                                       # Minimum silence gap (tau_sep) in seconds before splitting speech regions
+  max_region_duration_s: 30.0                                 # Maximum speech region length in seconds (Whisper context window); longer regions are split
+  min_region_gap_s: 0.3                                       # tau_sep: speech regions separated by less than this (s) are merged, up to max_region_duration_s
   ctc_model: "jonatasgrosman/wav2vec2-large-xlsr-53-spanish"  # CTC-finetuned wav2vec 2.0 model for forced word alignment in Spanish
   interpolation_fallback: "linear_neighbors"                  # Fallback strategy to estimate timestamps for unaligned words (e.g., numerals)
 

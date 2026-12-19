@@ -11,13 +11,16 @@ from pathlib import Path
 
 from src.core.contracts import Audio, Turns, Words
 
+from .preprocessing import preprocess_file
+
 
 def preprocess(path: str | Path, config: dict) -> Audio:
-    """Any audio/video file -> mono 16 kHz :class:`Audio` (issue #9).
+    """Any audio/video file -> mono 16 kHz :class:`Audio`.
 
     ``config`` is the ``preprocessing`` section of configs/pipeline.yaml.
+    See :mod:`src.asr.preprocessing` for the steps.
     """
-    raise NotImplementedError("P3 #9: preprocess")
+    return preprocess_file(path, config)
 
 
 def transcribe(audio: Audio, turns: Turns, config: dict) -> Words:

@@ -6,7 +6,7 @@ How the six of us work in parallel without waiting for each other. Read it once 
 
 | Block | Owner | Folder | Review pair |
 |---|---|---|---|
-| P1 Segmentation and reconstruction | @Bazan49 | `src/diarization/segmentation/` | @MaureenSales |
+| P1 Segmentation and reconstruction | @Bazan49 | `src/diarization/segmentation/`, `src/diarization/reconstruction/` | @MaureenSales |
 | P2 Embeddings and clustering | @MaureenSales | `src/diarization/clustering/` | @Bazan49 |
 | P3 ASR branch (and audio preprocessing) | @AmandaMedina17 | `src/asr/` | @LianetSoto |
 | P4 Word–speaker fusion and A1 | @LianetSoto | `src/fusion/` | @AmandaMedina17 |
@@ -142,7 +142,8 @@ Each block exposes fixed entry points in its package `__init__.py` (stubs raisin
 
 | Block | Entry points |
 |---|---|
-| P1 `src/diarization/segmentation` | `segment(audio, config) -> Segmentation`, `reconstruct(segmentation, embeddings, config, exclusive=False) -> Turns` |
+| P1 `src/diarization/segmentation` | `segment(audio, config) -> Segmentation` |
+| P1 `src/diarization/reconstruction` | `reconstruct(segmentation, embeddings, config, exclusive=False) -> Turns`, `score_clusters(segmentation, embeddings, config) -> ClusterScores` |
 | P2 `src/diarization/clustering` | `embed(audio, segmentation, config) -> SpeakerEmbeddings`, `cluster(embeddings, segmentation, config) -> SpeakerEmbeddings` |
 | P3 `src/asr` | `preprocess(path, config) -> Audio`, `transcribe(audio, turns, config) -> Words` |
 | P4 `src/fusion` | `assign_speakers(words, turns, exclusive_turns, config) -> Words` |
@@ -213,7 +214,7 @@ All tunable parameters (design doc, Table 2) live in `configs/pipeline.yaml`, on
 | `ci.yml` | PRs and pushes to `develop`/`main` | ruff lint + format check; fast and contract tests (no model downloads) |
 | `pr-title.yml` | PRs | Conventional Commits title |
 | `labeler.yml` | PRs | `block:Px` / `type:contract-change` labels from changed paths |
-| `close-linked-issues.yml` | PR merged into `develop` | Closes `Closes #N` issues |
+| `pr-issue-sync.yml` | PRs | Copies the labels and milestone of the issue in `Closes #N` / `Part of #N` to the PR; warns if there is none |
 | `sample-report.yml` | PRs touching `src/`, `configs/`, `data/mocks/` | Comments the sample report (per-stage checks, DER) vs the base branch |
 | `integration.yml` | manual / weekly | `pytest -m slow` + full sample report with real models (needs the `HF_TOKEN` secret) |
 
