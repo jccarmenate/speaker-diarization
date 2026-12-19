@@ -21,7 +21,7 @@ def turns(*items: tuple[float, float, str]) -> Turns:
 
 
 def words(*items: tuple[str, str | None]) -> Words:
-    return Words("rec", "en", [Word(w, 0.0, 0.1, None, s) for w, s in items])
+    return Words("rec", "en", [Word(w, 0.0, 0.1, speaker=s) for w, s in items])
 
 
 def perturb(reference: Words, change_words: bool = True) -> Words:
