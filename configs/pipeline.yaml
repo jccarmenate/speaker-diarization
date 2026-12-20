@@ -50,6 +50,7 @@ asr:                   # P3
   max_region_duration_s: 30.0                                 # Maximum speech region length in seconds (Whisper context window); longer regions are split
   min_region_gap_s: 0.3                                       # tau_sep: speech regions separated by less than this (s) are merged, up to max_region_duration_s
   min_region_duration_s: 1.0                                  # regions shorter than this (s) are joined to their nearest neighbour (0 = off); AMI sample, greedy: WER 21.4% -> 19.5%
+  max_join_gap_s: 2.0                                         # a short region is only joined across a silence up to this (s), so Whisper never gets long silences (V_f = 0)
   ctc_model:                                                  # CTC-finetuned wav2vec 2.0 model per language, for the forced word alignment
     es: "jonatasgrosman/wav2vec2-large-xlsr-53-spanish"
     en: "facebook/wav2vec2-base-960h"                         # the committed AMI sample is English

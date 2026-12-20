@@ -56,24 +56,41 @@ def test_invalid_parameters():
         speech_regions(turns((0, 1)), min_gap=0.3, max_duration=0)
     with pytest.raises(ValueError, match="min_duration"):
         speech_regions(turns((0, 1)), min_gap=0.3, max_duration=30, min_duration=31)
+    with pytest.raises(ValueError, match="max_join_gap"):
+        speech_regions(turns((0, 1)), 0.3, 30, min_duration=1.0, max_join_gap=-1)
 
 
 def test_short_region_joins_the_nearest_neighbour():
     # 0.5 s region at 10.0: 2 s from the previous region, 1 s from the next one
-    regions = speech_regions(turns((0, 8), (10, 10.5), (11.5, 15)), 0.3, 30, min_duration=1.0)
+    spans = [(0, 8), (10, 10.5), (11.5, 15)]
+    regions = speech_regions(turns(*spans), 0.3, 30, min_duration=1.0, max_join_gap=5.0)
     assert regions == [(0, 8), (10, 15)]
 
 
 def test_short_region_is_kept_if_no_neighbour_fits():
-    regions = speech_regions(turns((0, 29.8), (30.5, 31)), 0.3, 30, min_duration=1.0)
+    spans = [(0, 29.8), (30.5, 31)]
+    regions = speech_regions(turns(*spans), 0.3, 30, min_duration=1.0, max_join_gap=5.0)
     assert regions == [(0, 29.8), (30.5, 31)]
 
 
 def test_short_regions_join_until_long_enough():
-    regions = speech_regions(
-        turns((0, 0.3), (1, 1.3), (2, 2.3), (9, 12)), 0.3, 30, min_duration=1.0
-    )
+    spans = [(0, 0.3), (1, 1.3), (2, 2.3), (9, 12)]
+    regions = speech_regions(turns(*spans), 0.3, 30, min_duration=1.0, max_join_gap=5.0)
     assert regions == [(0, 2.3), (9, 12)]
+
+
+def test_long_silences_are_never_joined():
+    """Review of the PR: (0-5) and (25-25.5) must not become 0-25.5 (20 s of silence)."""
+    spans = [(0, 5), (25, 25.5)]
+    regions = speech_regions(turns(*spans), 0.3, 30, min_duration=1.0, max_join_gap=2.0)
+    assert regions == spans
+
+
+def test_only_neighbours_within_the_gap_cap_are_candidates():
+    # 1 s from the previous region (joinable), 13.5 s from the next one (not)
+    spans = [(0, 5), (6, 6.5), (20, 22)]
+    regions = speech_regions(turns(*spans), 0.3, 30, min_duration=1.0, max_join_gap=2.0)
+    assert regions == [(0, 6.5), (20, 22)]
 
 
 def test_zero_min_duration_changes_nothing():
@@ -95,3 +112,10 @@ def test_sample_regions_cover_all_speech(sample, cfg, which):
     for turn in source.turns:
         covered = sum(max(0.0, min(turn.end, e) - max(turn.start, s)) for s, e in regions)
         assert covered == pytest.approx(turn.duration, abs=1e-9), turn
+    # no silence (V_f = 0) inside a region longer than what the YAML allows to be joined
+    longest_allowed = max(cfg("asr")["min_region_gap_s"], cfg("asr")["max_join_gap_s"])
+    speech = source.speech_regions(0.0)
+    for s, e in regions:
+        inside = [(a, b) for a, b in speech if a < e and b > s]
+        gaps = [b[0] - a[1] for a, b in zip(inside, inside[1:])]
+        assert all(gap <= longest_allowed + 1e-9 for gap in gaps), (s, e, gaps)
