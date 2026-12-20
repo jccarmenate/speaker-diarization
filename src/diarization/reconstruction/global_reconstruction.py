@@ -91,9 +91,9 @@ def reconstruct(
     if exclusive:
         count = np.minimum(count, 1)
 
-    # step 2: how many windows hear each cluster in each global frame (max over b, as pyannote)
+    # step 2: how many windows hear each cluster in each global frame
     activations = cluster_activations(
-        segmentation.b, embeddings.pi_w, embeddings.num_clusters, offsets, num_frames, "max"
+        segmentation.b, embeddings.pi_w, embeddings.num_clusters, offsets, num_frames
     )
 
     # step 3: in each frame, the count[t] clusters with the most votes talk
@@ -120,9 +120,10 @@ def score_clusters(
     """How strongly each global cluster talks in each global frame, for A1 (P4, issue #23).
 
     Returns :class:`ClusterScores`: S(f, c), the sum of the probabilities ``s`` that the windows
-    covering frame f give to cluster c, and how many windows cover each frame (``average()``
-    divides by it). Unlike :func:`reconstruct`, nothing is decided here: the scores keep how sure
-    the network is, also where it doubts. Runs steps 0 and 2 (see the module docstring).
+    covering frame f give to cluster c (one per window: the largest, if several of its local
+    speakers belong to c), and how many windows cover each frame (``average()`` divides by it).
+    Unlike :func:`reconstruct`, nothing is decided here: the scores keep how sure the network is,
+    also where it doubts. Runs steps 0 and 2 (see the module docstring).
 
     - ``segmentation``: ``s`` of every window and the timing of windows and frames (phase 1);
     - ``embeddings``: ``pi_w``, the global cluster of every local speaker (phase 3);
@@ -135,9 +136,9 @@ def score_clusters(
     # step 0: where each window falls on the global frame grid
     offsets, num_frames = global_grid(segmentation)
 
-    # step 2 with the probabilities s, summed over the local speakers of each cluster (contract)
+    # step 2 with the probabilities s: S(f, c) of the contract
     scores = cluster_activations(
-        segmentation.s, embeddings.pi_w, embeddings.num_clusters, offsets, num_frames, "sum"
+        segmentation.s, embeddings.pi_w, embeddings.num_clusters, offsets, num_frames
     )
 
     # number of windows covering each global frame (segmentation.num_frames: frames per window)

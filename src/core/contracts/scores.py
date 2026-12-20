@@ -4,7 +4,11 @@ Frame-level score of every global cluster, step 2 of the reconstruction
 (docs/fundamentals/06 §6.6), computed from the speaker **probabilities** ``s``, not from the
 binarized ``b``, so A1 can see where the network was unsure:
 
-    S(f, c) = Σ_{w ∈ W_f} Σ_{k : π_w(k) = c} s_w(f, k)
+    S(f, c) = Σ_{w ∈ W_f} max_{k : π_w(k) = c} s_w(f, k)
+
+When several local speakers of a window belong to c, the window contributes only the largest of
+their probabilities, as pyannote does in ``reconstruct``; when none does, it contributes 0. So each
+window adds at most 1 and ``scores <= coverage``.
 
 - ``scores[f, c]`` (T × N, float32): S(f, c) on the global frame grid. Column ``c`` is cluster
   ``c`` of :class:`SpeakerEmbeddings` and is labelled ``SPEAKER_{c:02d}`` in the turns;
@@ -15,8 +19,7 @@ binarized ``b``, so A1 can see where the network was unsure:
 Global frame f covers ``[frame_start + f * frame_step, frame_start + f * frame_step + frame_duration]``.
 The grid and the window-to-frame mapping are pyannote's (``Inference.aggregate``): window w starts
 at global frame ``round((window_starts[w] - window_starts[0]) / frame_step)`` and ``frame_start``
-is ``window_starts[0]``. Sums run over windows without averaging (``skip_average=True``) and over
-every local speaker assigned to c, also when two local speakers of a window share c.
+is ``window_starts[0]``. Windows are added up without averaging (``skip_average=True``).
 """
 
 from __future__ import annotations
@@ -73,6 +76,12 @@ class ClusterScores(Contract):
         check(
             bool((self.scores[uncovered] <= 1e-6).all()), c, "a frame no window covers has a score"
         )
+        # each window adds at most 1 to a cluster (1e-4: rounding of the sums in float32)
+        check(
+            bool((self.scores <= self.coverage[:, None] + 1e-4).all()),
+            c,
+            "`scores` must be <= `coverage` (at most 1 per window)",
+        )
         check(self.frame_step > 0 and self.frame_duration > 0, c, "frame step/duration must be > 0")
 
     def _write(self, path: Path) -> None:
@@ -109,10 +118,15 @@ def make_mock(ctx: MockContext) -> ClusterScores:
     for w in range(C):
         rows = slice(offsets[w], offsets[w] + F)
         coverage[rows] += 1
+        # what window w gives to every cluster: the largest s of its local speakers
+        window_scores = np.zeros((F, N))
         for k in range(K):
             cluster = ctx.hard_clusters[w, k]
             if cluster >= 0:
-                scores[rows, cluster] += ctx.seg_soft[w, :, k]
+                window_scores[:, cluster] = np.maximum(
+                    window_scores[:, cluster], ctx.seg_soft[w, :, k]
+                )
+        scores[rows] += window_scores
     return ClusterScores(
         scores=scores.astype(np.float32),
         coverage=coverage,

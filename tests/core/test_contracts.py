@@ -9,6 +9,7 @@ from src.core.contracts import (
     CONTRACTS,
     MOCK_BUILDERS,
     Attributes,
+    ClusterScores,
     ContractError,
     ExclusiveTurns,
     IdentityMap,
@@ -108,6 +109,15 @@ def test_embeddings_reject_silent_speaker_with_embedding():
     e[c, k] = 0.1
     with pytest.raises(ContractError, match="silent"):
         replace(emb, e=e).validate()
+
+
+def test_cluster_scores_reject_more_than_one_per_window():
+    """A window adds at most 1 to a cluster, so no score can be above the number of windows."""
+    cluster_scores = ClusterScores.load(SAMPLE_DIR)
+    scores = cluster_scores.scores.copy()
+    scores[0, 0] = 1.9  # only one window covers frame 0
+    with pytest.raises(ContractError, match="<= `coverage`"):
+        replace(cluster_scores, scores=scores).validate()
 
 
 def test_exclusive_turns_reject_overlap():
