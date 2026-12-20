@@ -54,18 +54,18 @@ def to_clusters(values: np.ndarray, pi_w: np.ndarray, num_clusters: int, reduce:
             if cluster < 0:
                 continue
 
-            for f in range(frames_per_window):
-                # what the segmentation says about local speaker k in frame f of window c
-                local_value = values[c, f, k]
+            # what the segmentation says about local speaker k in all the frames of window c, (F,)
+            local_values = values[c, :, k]
 
-                if reduce == "max":
-                    # pyannote: if two local speakers of the window are the same cluster,
-                    # keep the larger value (with b: 1 if either of them talks)
-                    per_cluster[c, f, cluster] = max(per_cluster[c, f, cluster], local_value)
-                else:
-                    # ClusterScores contract: if two local speakers of the window are the same
-                    # cluster, add their values
-                    per_cluster[c, f, cluster] += local_value
+            # ":" = all the frames of the window at once (a Python loop over them is much slower)
+            if reduce == "max":
+                # pyannote: if two local speakers of the window are the same cluster,
+                # keep the larger value of each frame (with b: 1 if either of them talks)
+                per_cluster[c, :, cluster] = np.maximum(per_cluster[c, :, cluster], local_values)
+            else:
+                # ClusterScores contract: if two local speakers of the window are the same
+                # cluster, add their values frame by frame
+                per_cluster[c, :, cluster] += local_values
     return per_cluster
 
 
