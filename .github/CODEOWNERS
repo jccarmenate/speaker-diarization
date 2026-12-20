@@ -17,6 +17,8 @@
 /tests/diarization/segmentation/ @Bazan49 @MaureenSales
 /src/diarization/reconstruction/  @Bazan49 @MaureenSales
 /tests/diarization/reconstruction/ @Bazan49 @MaureenSales
+/src/diarization/oracle/        @Bazan49 @MaureenSales
+/tests/diarization/oracle/      @Bazan49 @MaureenSales
 /src/diarization/clustering/    @MaureenSales @Bazan49
 /tests/diarization/clustering/  @MaureenSales @Bazan49
 /src/asr/                       @AmandaMedina17 @LianetSoto
