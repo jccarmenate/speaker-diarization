@@ -70,9 +70,7 @@ def test_sample_matches_pyannote(sample):
         seg.window_duration, seg.window_step, seg.num_windows, seg.frame_step
     )
     count = speaker_count(seg.b, offsets, num_frames)
-    activations = cluster_activations(
-        seg.b, emb.pi_w, emb.mu_c.shape[0], offsets, num_frames, "max"
-    )
+    activations = cluster_activations(seg.b, emb.pi_w, emb.mu_c.shape[0], offsets, num_frames)
 
     selected = select_top_clusters(activations, count)
     golden = np.load(SAMPLE_DIR / "golden" / "pyannote.npz")

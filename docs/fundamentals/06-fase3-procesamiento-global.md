@@ -120,10 +120,10 @@ Kf = round( (1/|Wf|) · Σ(w∈Wf) Σk b(w)f,k )
 ### Paso 2: puntuación instantánea por clúster
 
 ```
-S(f,c) = Σ(w∈Wf) Σ(k: πw(k)=c) s(w)f,k
+S(f,c) = Σ(w∈Wf) max(k: πw(k)=c) s(w)f,k
 ```
 
-Para cada hablante global `c`, se suman las probabilidades de los hablantes locales que fueron asignados a `c`, en todas las ventanas que cubren el frame.
+Para cada hablante global `c`, cada ventana que cubre el frame aporta la probabilidad de su hablante local asignado a `c`, y esas probabilidades se suman. Si una ventana tiene varios hablantes locales asignados a `c`, aporta solo la mayor; si no tiene ninguno, aporta 0. Así, cada ventana aporta como máximo 1.
 
 ### Paso 3: seleccionar
 
@@ -177,4 +177,4 @@ Cada ventana numera a sus hablantes a su manera: en w1, A es `#1`; en w3, A es `
 
 ### Nota sobre la implementación de pyannote
 
-En `reconstruct()`, pyannote toma dentro de cada ventana el **máximo** de las probabilidades de los locales asignados a un clúster y luego **suma** entre ventanas (`to_diarization`). Como la restricción del algoritmo húngaro impide que dos locales de la misma ventana vayan al mismo clúster, ese máximo es el valor del único local asignado, y el resultado coincide con la fórmula de suma del paso 2.
+En `reconstruct()`, pyannote hace lo mismo que el paso 2: toma dentro de cada ventana el **máximo** de los locales asignados a un clúster y luego **suma** entre ventanas (`to_diarization`). Con el algoritmo húngaro, que impide que dos locales de la misma ventana vayan al mismo clúster, ese máximo es el valor del único local asignado. Si cada local va al centroide más cercano (`assignment: nearest` en `configs/pipeline.yaml`), dos locales sí pueden compartir clúster, y el máximo evita que la ventana cuente dos veces.
