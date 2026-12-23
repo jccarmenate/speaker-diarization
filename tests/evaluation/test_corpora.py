@@ -75,8 +75,9 @@ def test_ami_loader(tmp_path, monkeypatch, sample):
         f'<nite:root {ns}><w nite:id="1" starttime="1.0" endtime="1.3">Hello</w>'
         '<w nite:id="2" starttime="1.3" endtime="1.3" punc="true">.</w><vocalsound/></nite:root>'
     )
-    (words / "ES2004a.B.words.xml").write_text(
-        f'<nite:root {ns}><w nite:id="3" starttime="0.5" endtime="0.9">okay</w></nite:root>'
+    (words / "ES2004a.B.words.xml").write_text(  # its leading "?" must not go to A's last word
+        f'<nite:root {ns}><w nite:id="2" starttime="0.4" endtime="0.4" punc="true">?</w>'
+        '<w nite:id="3" starttime="0.5" endtime="0.9">okay</w></nite:root>'
     )
     monkeypatch.setattr(C, "read_split", lambda corpus, split: ["ES2004a"])
 
@@ -85,7 +86,7 @@ def test_ami_loader(tmp_path, monkeypatch, sample):
     assert rec.turns.turns == sample.reference_turns.turns
     assert [(w.word, w.speaker) for w in rec.words.words] == [
         ("okay", "MEE014"),
-        ("Hello", "FEE013"),
+        ("Hello.", "FEE013"),
     ]
 
 

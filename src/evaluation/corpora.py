@@ -108,17 +108,23 @@ def _ami_speakers(meetings_xml: Path) -> dict[str, dict[str, str]]:
 
 
 def _ami_words(folder: Path, uri: str, agents: dict[str, str]) -> Words:
-    """Timed words of every speaker of a meeting (AMI manual annotations, punctuation dropped)."""
+    """Timed words of every speaker of a meeting (AMI manual annotations).
+
+    AMI stores punctuation as separate tokens; they are attached to the speaker's previous word.
+    """
     out = []
     for path in sorted(folder.glob(f"{uri}.*.words.xml")):
         speaker = agents[path.name.split(".")[1]]
+        previous = None
         for w in ET.parse(path).getroot().iter("w"):
             text = (w.text or "").strip()
-            if w.get("punc") or not text or w.get("starttime") is None:
-                continue
-            out.append(
-                Word(text, float(w.get("starttime")), float(w.get("endtime")), speaker=speaker)
-            )
+            if w.get("punc"):
+                if previous:
+                    previous.word += text
+            elif text and w.get("starttime") is not None:
+                start, end = float(w.get("starttime")), float(w.get("endtime"))
+                previous = Word(text, start, end, speaker=speaker)
+                out.append(previous)
     return Words(uri, "en", sorted(out, key=lambda w: (w.start, w.end)))
 
 
