@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import copy
 from collections.abc import Callable, Mapping
+from functools import reduce
+from operator import getitem
 from pathlib import Path
 from typing import Any
 
@@ -52,14 +54,19 @@ def sample_configs(
     """``budget`` full configurations with the ``evaluation.search_space`` parameters drawn.
 
     Every system compared gets the same budget (number of configurations), from the YAML.
+    A ``{by: other.key, <value>: <distribution>, ...}`` entry depends on the value of another key.
     """
     ev = section(config, "evaluation")
     budget = ev["budget"] if budget is None else budget
     rng = np.random.default_rng(ev.get("seed", 0) if seed is None else seed)
+    # `by` entries go last: the key they depend on must already be drawn
+    space = sorted(ev["search_space"].items(), key=lambda item: "by" in item[1])
     trials = []
     for _ in range(budget):
         trial = copy.deepcopy(config)
-        for path, spec in ev["search_space"].items():
+        for path, spec in space:
+            if "by" in spec:
+                spec = spec[reduce(getitem, spec["by"].split("."), trial)]
             set_path(trial, path, _draw(spec, rng))
         trials.append(trial)
     return trials

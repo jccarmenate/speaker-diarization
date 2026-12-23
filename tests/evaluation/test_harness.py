@@ -100,8 +100,10 @@ def test_sample_configs_follows_the_yaml(config):
     trials = H.sample_configs(config, budget=20, seed=3)
     assert len(trials) == 20
     assert trials == H.sample_configs(config, budget=20, seed=3)
+    assert {t["clustering"]["linkage"] for t in trials} == {"centroid", "average", "ward"}
     for t in trials:
-        assert 0.5 <= t["clustering"]["threshold"] <= 1.0
+        ((low, high),) = space["clustering.threshold"][t["clustering"]["linkage"]].values()
+        assert low <= t["clustering"]["threshold"] <= high  # the range of the linkage drawn
         assert isinstance(t["clustering"]["min_cluster_size"], int)
         assert t["clustering"]["linkage"] in space["clustering.linkage"]["choice"]
         assert t["asr"] == config["asr"]  # untouched sections
