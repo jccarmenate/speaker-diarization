@@ -52,7 +52,7 @@ Los tiempos de cada palabra se reparten dentro del turno según su longitud. Es 
 
 - **Literal**: se escribe lo que se dice, incluidas repeticiones y frases sin terminar.
 - Ortografía estándar con tildes y **números en letras** («veintitrés», no «23»).
-- La puntuación es opcional, porque la evaluación la elimina.
+- **Puntuación final obligatoria**: cada frase termina en `.`, `?`, `!` o `…` (esta última si queda sin acabar), pegado a la última palabra: `S1: ¿Vienes mañana? Yo sí.` El sistema usa los finales de frase para detectar cambios de hablante. Si un turno se corta por una pausa a mitad de frase, no pongas nada en el corte. Las comas y el resto de signos son opcionales.
 - Una palabra cortada se escribe como suena, con guion al final: `pro-`.
 - Si un tramo no se entiende, no lo inventes. Si no se entiende nada del turno, anota el turno igualmente con el texto `S2:` vacío.
 - Muletillas («eh», «este», «o sea»): se transcriben.
