@@ -1,6 +1,6 @@
 "block:P1":
   - changed-files:
-      - any-glob-to-any-file: ["src/diarization/segmentation/**", "tests/diarization/segmentation/**", "src/diarization/reconstruction/**", "tests/diarization/reconstruction/**"]
+      - any-glob-to-any-file: ["src/diarization/segmentation/**", "tests/diarization/segmentation/**", "src/diarization/reconstruction/**", "tests/diarization/reconstruction/**", "src/diarization/oracle/**", "tests/diarization/oracle/**"]
 "block:P2":
   - changed-files:
       - any-glob-to-any-file: ["src/diarization/clustering/**", "tests/diarization/clustering/**"]

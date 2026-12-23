@@ -43,6 +43,12 @@ reconstruction:        # P1
   min_duration_off_s: 0.0      # pyannote 3.1 value (applied on the final turns); search 0.0-0.5
   min_duration_on_s: 0.0       # own variant: pyannote always uses 0.0
 
+oracle:                # P1, only for the experiments (#21); R1 (known K) is clustering.num_speakers
+  voice: false                 # R2: silence the network where nobody really talks
+  segmentation: false          # R3: the segmentation from the reference, instead of the network
+  identity: false              # R4: the person of every local speaker from the reference, instead of the clustering
+  seed: 0                      # R3: random local indices (the same seed always gives the same result)
+
 asr:                   # P3
   language: "es"                                              # Transcription language code, fixed when known; null = detected by Whisper on the longest region
   whisper_model: "openai/whisper-medium"                      # Pretrained multilingual Whisper encoder-decoder model
