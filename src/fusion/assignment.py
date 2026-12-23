@@ -29,6 +29,7 @@ class FusionConfig:
     use_exclusive: bool = True
     tolerance_s: float = 0.0
     min_pause_s: float = 0.25  # used by the style features (src/fusion/style.py)
+    min_rate_utterance_s: float = 1.0  # idem: shortest utterance counted in the speech rate
 
     @classmethod
     def from_dict(cls, config: dict | None) -> FusionConfig:
@@ -41,6 +42,8 @@ class FusionConfig:
             raise ValueError("fusion.tolerance_s must be >= 0")
         if cfg.min_pause_s <= 0:
             raise ValueError("fusion.min_pause_s must be > 0")
+        if cfg.min_rate_utterance_s < 0:
+            raise ValueError("fusion.min_rate_utterance_s must be >= 0")
         return cfg
 
 
