@@ -8,16 +8,29 @@ like the sketch it comes from.
 
 ## Run it
 
-Two terminals. Node 22.12 or later.
+You need Node 22.12 or later and at least one run of the pipeline.
 
-1. The API, from the root of the repository. It serves the runs that `python -m src.pipeline` left in
-   a folder, one subfolder per recording:
+1. **Get a run.** `outputs/` is not in git, so without this step the list is empty. Until #49 is
+   merged, `src.pipeline` is only in the branch `feat/20-p0-pipeline`. It needs the models: the
+   extras `asr` and `diarization`, and access to pyannote on Hugging Face. From the root of the
+   repository, with the 60 s sample (about one minute on a CPU, plus the first download):
 
    ```bash
-   python -m src.api.dev_server --runs outputs/runs
+   git switch feat/20-p0-pipeline
+   pip install -e ".[asr,diarization]"
+   python -m src.pipeline data/mocks/ami_sample/audio.wav --language en --out outputs/ami_sample
+   git switch feat/ui-api-contract
    ```
 
-2. The UI:
+   Someone else's run works too: copy its folder inside `outputs/`.
+
+2. **Start the API**, from the root of the repository. It shows every `outputs/<recording>/`:
+
+   ```bash
+   python -m src.api.dev_server
+   ```
+
+3. **Start the UI**, in another terminal:
 
    ```bash
    cd ui

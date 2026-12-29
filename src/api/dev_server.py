@@ -1,6 +1,6 @@
 """Development server for the UI: shows finished runs of the pipeline through the API contract.
 
-    python -m src.api.dev_server --runs outputs/runs
+    python -m src.api.dev_server --runs outputs
 
 ``--runs`` is a folder whose subfolders were written by ``python -m src.pipeline`` (#20). It is
 read-only: it does not analyse or delete anything, and speaker names last until it stops. Only the
@@ -190,7 +190,7 @@ def make_server(root: Path, port: int = 0) -> ThreadingHTTPServer:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    p.add_argument("--runs", type=Path, default=Path("outputs/runs"))
+    p.add_argument("--runs", type=Path, default=Path("outputs"))
     p.add_argument("--port", type=int, default=8000)
     args = p.parse_args()
     server = make_server(args.runs, args.port)
