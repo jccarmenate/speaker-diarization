@@ -1,0 +1,435 @@
+openapi: 3.1.0
+info:
+  title: Speaker diarization API
+  version: 0.1.0
+  description: |
+    Contract between the P0 pipeline (`src/pipeline.py`) and the web UI (`ui/`). **Draft, to be
+    agreed by the team.** Every field comes from something the pipeline really produces; see
+    `docs/api/README.md` for where each one comes from and what was left out on purpose.
+
+    Conventions: times are seconds from the start of the recording; probabilities and shares are
+    in [0, 1]; a value the system does not have is `null`, never a made-up default.
+servers:
+  - url: /api/v1
+
+paths:
+  /system:
+    get:
+      operationId: getSystem
+      summary: What this installation can do, so the UI never offers something that does not exist
+      responses:
+        "200":
+          description: Capabilities
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/System" }
+
+  /recordings:
+    get:
+      operationId: listRecordings
+      summary: Every recording, newest first
+      responses:
+        "200":
+          description: Recordings
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Recording" }
+    post:
+      operationId: createRecording
+      summary: Upload a file and queue its analysis
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                title:
+                  type: string
+                  description: Default, the file name without extension
+                language:
+                  type: string
+                  description: One of `System.languages`; omitted = detected by Whisper
+                num_speakers:
+                  type: integer
+                  minimum: 1
+                  description: Exact number of speakers if known (R1, `clustering.num_speakers`); omitted = estimated
+                noise_reduction:
+                  type: boolean
+                  default: false
+      responses:
+        "202":
+          description: Queued. Poll `GET /recordings/{id}` until `status` is `done` or `failed`
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Recording" }
+        "413": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+
+  /recordings/{id}:
+    parameters:
+      - { $ref: "#/components/parameters/RecordingId" }
+    get:
+      operationId: getRecording
+      summary: Status of one recording
+      responses:
+        "200":
+          description: Recording
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Recording" }
+        "404": { $ref: "#/components/responses/Error" }
+    delete:
+      operationId: deleteRecording
+      summary: Delete the audio and everything computed from it. Cancels the analysis if it is still running
+      responses:
+        "204": { description: Deleted }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /recordings/{id}/result:
+    parameters:
+      - { $ref: "#/components/parameters/RecordingId" }
+    get:
+      operationId: getResult
+      summary: Full analysis of a finished recording
+      responses:
+        "200":
+          description: Result
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Result" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+
+  /recordings/{id}/speakers/{label}:
+    parameters:
+      - { $ref: "#/components/parameters/RecordingId" }
+      - name: label
+        in: path
+        required: true
+        schema: { $ref: "#/components/schemas/SpeakerLabel" }
+    patch:
+      operationId: renameSpeaker
+      summary: Give a speaker a name (or remove it with `null`)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              additionalProperties: false
+              properties:
+                name: { type: [string, "null"], minLength: 1, maxLength: 80 }
+      responses:
+        "200":
+          description: The updated speaker
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Speaker" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /recordings/{id}/audio:
+    parameters:
+      - { $ref: "#/components/parameters/RecordingId" }
+    get:
+      operationId: getAudio
+      summary: The preprocessed audio (mono, 16 kHz WAV). Must support `Range`, or players cannot seek
+      responses:
+        "200":
+          description: Audio
+          content: { audio/wav: {} }
+        "206":
+          description: Part of the audio
+          content: { audio/wav: {} }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /recordings/{id}/files/{name}:
+    parameters:
+      - { $ref: "#/components/parameters/RecordingId" }
+      - name: name
+        in: path
+        required: true
+        description: One of `Result.files`
+        schema: { type: string }
+    get:
+      operationId: getFile
+      summary: Download one artifact exactly as the pipeline wrote it
+      responses:
+        "200":
+          description: File
+          content: { application/octet-stream: {} }
+        "404": { $ref: "#/components/responses/Error" }
+
+components:
+  parameters:
+    RecordingId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string }
+
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+
+  schemas:
+    Error:
+      type: object
+      required: [detail]
+      properties:
+        detail: { type: string }
+
+    Probability: { type: number, minimum: 0, maximum: 1 }
+    Seconds: { type: number, minimum: 0 }
+    SpeakerLabel:
+      type: string
+      description: Diarization label (contract `Turns`). Stable inside one recording only
+      pattern: "^SPEAKER_[0-9]{2,}$"
+
+    System:
+      type: object
+      required: [languages, extensions, max_upload_bytes, features, low_confidence]
+      additionalProperties: false
+      properties:
+        languages:
+          type: array
+          description: ISO 639-1 codes with an alignment model (`asr.ctc_model`)
+          items: { type: string }
+        extensions:
+          type: array
+          items: { type: string, pattern: "^\\.[a-z0-9]+$" }
+        max_upload_bytes: { type: integer }
+        low_confidence:
+          description: Words with `conf` below this are shown as doubtful
+          $ref: "#/components/schemas/Probability"
+        features:
+          type: object
+          required: [attributes, identity]
+          additionalProperties: false
+          properties:
+            attributes: { type: boolean, description: "Voice profile available (P5, #13)" }
+            identity: { type: boolean, description: "Matching with enrolled voices available (P5, #14)" }
+
+    Options:
+      type: object
+      required: [language, num_speakers, noise_reduction]
+      additionalProperties: false
+      properties:
+        language: { type: [string, "null"] }
+        num_speakers: { type: [integer, "null"], minimum: 1 }
+        noise_reduction: { type: boolean }
+
+    StageId:
+      type: string
+      description: |
+        Groups of pipeline stages worth telling the user about, in order: `preprocess`; `segment`
+        (who talks inside each window); `identify` (embeddings, clustering, reconstruction);
+        `transcribe`; `assign` (a speaker for every word); `profile` (attributes, identity).
+      enum: [preprocess, segment, identify, transcribe, assign, profile]
+
+    Stage:
+      type: object
+      required: [id, status, seconds]
+      additionalProperties: false
+      properties:
+        id: { $ref: "#/components/schemas/StageId" }
+        status:
+          type: string
+          enum: [pending, running, done, skipped, failed]
+        seconds:
+          type: [number, "null"]
+          description: Processing time; `null` until the stage ends. There is no percentage because no stage reports one
+
+    Recording:
+      type: object
+      required: [id, title, filename, created_at, status, options, stages, error, summary]
+      additionalProperties: false
+      properties:
+        id: { type: string }
+        title: { type: string }
+        filename: { type: string }
+        created_at: { type: string, format: date-time }
+        status: { type: string, enum: [queued, running, done, failed] }
+        options: { $ref: "#/components/schemas/Options" }
+        stages:
+          type: array
+          items: { $ref: "#/components/schemas/Stage" }
+        error:
+          type: [string, "null"]
+          description: Why it failed, in words a user can act on
+        summary:
+          description: Only when `status` is `done`
+          oneOf:
+            - type: "null"
+            - type: object
+              required: [duration_s, speakers, language]
+              additionalProperties: false
+              properties:
+                duration_s: { $ref: "#/components/schemas/Seconds" }
+                speakers: { type: integer, minimum: 0 }
+                language: { type: string }
+
+    Result:
+      type: object
+      required:
+        [recording_id, language, duration_s, speakers, turns, overlaps, utterances, waveform, attributes_calibrated, stages, rtf, files]
+      additionalProperties: false
+      properties:
+        recording_id: { type: string }
+        language: { type: string, description: "ISO 639-1, or `und` if nothing was transcribed" }
+        duration_s: { $ref: "#/components/schemas/Seconds" }
+        speakers:
+          type: array
+          items: { $ref: "#/components/schemas/Speaker" }
+        turns:
+          type: array
+          description: Contract `Turns`, by start time. Turns of different speakers may overlap
+          items: { $ref: "#/components/schemas/Turn" }
+        overlaps:
+          type: array
+          description: Stretches where two or more speakers talk at once, derived from `turns`
+          items: { $ref: "#/components/schemas/Overlap" }
+        utterances:
+          type: array
+          description: Transcript. One item per run of consecutive words of the same speaker
+          items: { $ref: "#/components/schemas/Utterance" }
+        waveform:
+          type: array
+          description: Peak level of equal slices of the recording, relative to the loudest one
+          items: { $ref: "#/components/schemas/Probability" }
+        attributes_calibrated:
+          type: [boolean, "null"]
+          description: Whether the voice-profile probabilities are calibrated; `null` without profile
+        stages:
+          type: array
+          items: { $ref: "#/components/schemas/Stage" }
+        rtf:
+          type: [number, "null"]
+          description: Processing time / audio duration
+        files:
+          type: array
+          description: Artifacts available in `/files/{name}`
+          items: { type: string }
+
+    Speaker:
+      type: object
+      required: [label, name, identity, style, attributes]
+      additionalProperties: false
+      properties:
+        label: { $ref: "#/components/schemas/SpeakerLabel" }
+        name:
+          type: [string, "null"]
+          description: Name typed by the user. The UI shows `name`, else `identity.subject`, else "Hablante N"
+        identity:
+          description: Contract `IdentityMap`; `null` if no enrolled voices were compared
+          oneOf:
+            - type: "null"
+            - type: object
+              required: [subject, score]
+              additionalProperties: false
+              properties:
+                subject: { type: [string, "null"] }
+                score: { type: number }
+        style: { $ref: "#/components/schemas/Style" }
+        attributes:
+          description: Contract `Attributes`; `null` if the voice profile did not run
+          oneOf:
+            - type: "null"
+            - { $ref: "#/components/schemas/VoiceProfile" }
+
+    Style:
+      type: object
+      description: Measured from turns and words, no model (`src/fusion/style.py`)
+      required:
+        [speaking_time_s, speaking_share, turns, mean_turn_s, interruptions, words, words_per_minute, pauses, mean_pause_s]
+      additionalProperties: false
+      properties:
+        speaking_time_s: { $ref: "#/components/schemas/Seconds" }
+        speaking_share: { $ref: "#/components/schemas/Probability" }
+        turns: { type: integer }
+        mean_turn_s: { type: [number, "null"] }
+        interruptions: { type: integer }
+        words: { type: integer }
+        words_per_minute: { type: [number, "null"] }
+        pauses: { type: integer }
+        mean_pause_s: { type: [number, "null"] }
+
+    VoiceProfile:
+      type: object
+      description: Inferences about how a voice sounds, not facts about the person
+      required: [distributions, estimates]
+      additionalProperties: false
+      properties:
+        distributions:
+          type: object
+          description: "`sex`, `age_group`, `accent`: every one sums to 1"
+          additionalProperties:
+            type: object
+            additionalProperties: { $ref: "#/components/schemas/Probability" }
+        estimates:
+          type: object
+          additionalProperties: { type: number }
+
+    Turn:
+      type: object
+      required: [speaker, start, end]
+      additionalProperties: false
+      properties:
+        speaker: { $ref: "#/components/schemas/SpeakerLabel" }
+        start: { $ref: "#/components/schemas/Seconds" }
+        end: { $ref: "#/components/schemas/Seconds" }
+
+    Overlap:
+      type: object
+      required: [speakers, start, end]
+      additionalProperties: false
+      properties:
+        speakers:
+          type: array
+          minItems: 2
+          items: { $ref: "#/components/schemas/SpeakerLabel" }
+        start: { $ref: "#/components/schemas/Seconds" }
+        end: { $ref: "#/components/schemas/Seconds" }
+
+    Utterance:
+      type: object
+      required: [speaker, start, end, words]
+      additionalProperties: false
+      properties:
+        speaker:
+          description: "`null` when no turn could be matched"
+          oneOf:
+            - type: "null"
+            - { $ref: "#/components/schemas/SpeakerLabel" }
+        start: { $ref: "#/components/schemas/Seconds" }
+        end: { $ref: "#/components/schemas/Seconds" }
+        words:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/Word" }
+
+    Word:
+      type: object
+      description: Contract `Words`, without the speaker (it is the utterance's)
+      required: [word, start, end, conf, interpolated]
+      additionalProperties: false
+      properties:
+        word: { type: string }
+        start: { $ref: "#/components/schemas/Seconds" }
+        end: { $ref: "#/components/schemas/Seconds" }
+        conf:
+          type: [number, "null"]
+          minimum: 0
+          maximum: 1
+          description: How well the word matches the audio in the CTC alignment. Not a transcription accuracy
+        interpolated: { type: boolean, description: Times estimated from the neighbouring words }
