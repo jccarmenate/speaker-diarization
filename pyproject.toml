@@ -27,7 +27,7 @@ fusion = ["transformers", "torch"]                                              
 attributes = ["scikit-learn", "praat-parselmouth", "librosa", "transformers", "torch"]           # P5
 evaluation = ["pyannote.metrics", "meeteval", "jiwer", "pandas", "statsmodels", "scikit-learn"]  # P6
 all = ["speaker-diarization[audio,diarization,asr,fusion,attributes,evaluation]"]
-dev = ["ruff==0.17.6", "pytest>=8", "pre-commit>=3"]  # ruff pinned: same version as .pre-commit-config.yaml and ci.yml
+dev = ["ruff==0.17.6", "pytest>=8", "pre-commit>=3", "jsonschema>=4.18"]  # ruff pinned: same version as .pre-commit-config.yaml and ci.yml
 
 [tool.setuptools.packages.find]
 where = ["."]
