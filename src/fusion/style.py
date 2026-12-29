@@ -17,7 +17,9 @@ From the ASR (the speaker's words, after :func:`assign_speakers`):
 - ``words``: number of words;
 - ``words_per_minute``: words over the time spanned by the speaker's utterances (each run of
   consecutive words in the script, first word start to last word end), so pauses within an
-  utterance count but the silences while others talk do not;
+  utterance count but the silences while others talk do not. Only utterances of at least
+  ``min_rate_utterance_s`` count: a lone "Yeah" spans a fraction of a second and would push the
+  rate far above the speaker's real pace. ``None`` if the speaker has no such utterance;
 - ``pauses`` and ``mean_pause_s``: silent gaps of at least ``min_pause_s`` between consecutive
   words of the same utterance.
 
@@ -56,7 +58,8 @@ class SpeakerStyle:
 def speech_style(words: Words, turns: Turns, config: dict) -> dict[str, SpeakerStyle]:
     """Style and fluency features of every speaker found in ``turns`` or in ``words``.
 
-    ``words`` are the assigned words; ``config`` is the ``fusion`` section (``min_pause_s``).
+    ``words`` are the assigned words; ``config`` is the ``fusion`` section (``min_pause_s``,
+    ``min_rate_utterance_s``).
     """
     cfg = FusionConfig.from_dict(config)
     turns_of: dict[str, list[Turn]] = defaultdict(list)
@@ -76,7 +79,9 @@ def speech_style(words: Words, turns: Turns, config: dict) -> dict[str, SpeakerS
     for s in speakers:
         n_turns = len(turns_of[s])
         n_words = sum(len(u.words) for u in utterances_of[s])
-        span = sum(u.end - u.start for u in utterances_of[s])
+        timed = [u for u in utterances_of[s] if u.end - u.start >= cfg.min_rate_utterance_s - _EPS]
+        timed_words = sum(len(u.words) for u in timed)
+        span = sum(u.end - u.start for u in timed)
         gaps = [
             b.start - a.end
             for u in utterances_of[s]
@@ -90,7 +95,7 @@ def speech_style(words: Words, turns: Turns, config: dict) -> dict[str, SpeakerS
             mean_turn_s=time[s] / n_turns if n_turns else None,
             interruptions=interrupting[s],
             words=n_words,
-            words_per_minute=60 * n_words / span if n_words and span > 0 else None,
+            words_per_minute=60 * timed_words / span if timed_words and span > 0 else None,
             pauses=len(gaps),
             mean_pause_s=float(np.mean(gaps)) if gaps else None,
         )

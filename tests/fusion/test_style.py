@@ -5,7 +5,7 @@ import pytest
 from src.core.contracts import Turns, Word, Words
 from src.fusion import assign_speakers, speech_style
 
-CFG = {"min_pause_s": 0.25}
+CFG = {"min_pause_s": 0.25, "min_rate_utterance_s": 1.0}
 
 
 def words(*items):
@@ -50,11 +50,29 @@ def test_words_per_minute_and_pauses_within_utterances():
         (3.0, 3.25, "A"),  # new utterance: the 1 s since A's last word is not a pause
         (3.5, 3.6, "A"),  # 0.25 s gap: pause (threshold included)
     )
-    style = speech_style(assigned, Turns("x", []), CFG)["A"]
+    style = speech_style(assigned, Turns("x", []), {**CFG, "min_rate_utterance_s": 0})["A"]
 
     assert style.words == 5
     assert style.words_per_minute == pytest.approx(60 * 5 / (2.0 + 0.6))
     assert (style.pauses, style.mean_pause_s) == (2, pytest.approx(0.375))
+
+
+def test_short_utterances_do_not_inflate_the_speech_rate():
+    assigned = words(
+        (0.0, 0.5, "A"),
+        (0.5, 1.0, "A"),
+        (1.0, 2.0, "A"),  # 3 words in 2 s: 90 wpm
+        (2.0, 2.8, "B"),
+        (3.0, 3.2, "A"),  # a lone "Yeah": 1 word in 0.2 s would be 300 wpm
+        (3.2, 3.9, "B"),
+    )
+    style = speech_style(assigned, Turns("x", []), CFG)
+
+    assert style["A"].words == 4  # still counted as a word
+    assert style["A"].words_per_minute == pytest.approx(60 * 3 / 2.0)
+    assert style["B"].words_per_minute is None  # only utterances shorter than 1 s
+    with_all = speech_style(assigned, Turns("x", []), {**CFG, "min_rate_utterance_s": 0})
+    assert with_all["A"].words_per_minute == pytest.approx(60 * 4 / 2.2)
 
 
 def test_missing_data_gives_none_not_zero_division():
@@ -75,6 +93,8 @@ def test_words_without_speaker_are_ignored():
 def test_invalid_min_pause_is_rejected():
     with pytest.raises(ValueError):
         speech_style(words(), Turns("x", []), {"min_pause_s": 0})
+    with pytest.raises(ValueError):
+        speech_style(words(), Turns("x", []), {"min_rate_utterance_s": -1})
 
 
 def test_sample_style_is_consistent(sample, cfg):

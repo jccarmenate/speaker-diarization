@@ -66,6 +66,7 @@ fusion:                # P4
   use_exclusive: true          # resolve overlaps with the exclusive turns
   tolerance_s: 0.0             # temporal tolerance when intersecting words and turns
   min_pause_s: 0.25            # silent pause: gap between words of one speaker (style features)
+  min_rate_utterance_s: 1.0    # speech rate only over utterances at least this long (s): a lone "Yeah" would inflate it; 0 = all
 
 attributes:            # P5
   probe: logistic              # logistic | svm | mlp
