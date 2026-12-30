@@ -154,6 +154,7 @@ Each block exposes fixed entry points in its package `__init__.py` (stubs raisin
 
 - **Golden tests** (`tests/<block>/test_golden.py`) call your entry point on the mock inputs and compare with pyannote 3.1 or the reference (e.g. *your `cluster` must reproduce pyannote's `pi_w`*). They are skipped while you still have a stub and start checking you the moment you implement it. Numpy-only stages run in CI on every PR; stages that need model weights are `slow`.
 - **Sample report** (`python scripts/sample_report.py`): runs the whole chain, using your code where it exists and mocks elsewhere, and prints each stage's check plus the end-to-end DER against the AMI reference. CI posts it as a comment on every PR, with the difference against `develop`.
+- **Full pipeline** (`python -m src.pipeline <audio or video> [--language en] [--out folder]`): runs the real code of every block on any file and writes all the contract artifacts, the transcript and `run.json` (time per stage, RTF) to `outputs/<uri>/`. Needs the models (`pip install -e ".[all]"` and the Hugging Face token). `tests/test_pipeline.py` checks its wiring in CI with mocks, and with the real models in `integration.yml`.
 
 ### 5.4 Example: implementing a block
 
