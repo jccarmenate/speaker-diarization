@@ -105,7 +105,13 @@ def load_turns(folder: str | Path) -> dict[str, Turns]:
 
 
 def evaluate(references: Mapping[str, Turns], hypotheses: Mapping[str, Turns]) -> dict[str, dict]:
-    """Per-recording DER/JER. A recording without output is scored as empty (all missed)."""
+    """Per-recording DER/JER. A recording without output is scored as empty (all missed).
+
+    An output without reference is an error: it is usually a uri mismatch (``ES2004a.Mix-Headset``
+    vs ``ES2004a``), which would otherwise be scored as all missed.
+    """
+    if unknown := sorted(set(hypotheses) - set(references)):
+        raise ValueError(f"outputs without reference: {unknown}; references: {sorted(references)}")
     return {
         uri: diarization_error(ref, hypotheses.get(uri, Turns(uri, [])))
         for uri, ref in references.items()

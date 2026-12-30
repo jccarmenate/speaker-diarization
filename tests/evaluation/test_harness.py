@@ -148,6 +148,13 @@ def test_overlap_fraction_and_strata():
     assert H.strata(t) == {"K": "2", "overlap": "high"}
 
 
+def test_evaluate_missing_output_and_uri_mismatch(sample):
+    refs = {"ES2004a": sample.reference_turns}
+    assert H.evaluate(refs, {})["ES2004a"]["der"] == 1  # no output: all missed
+    with pytest.raises(ValueError, match="ES2004a.Mix-Headset"):
+        H.evaluate(refs, {"ES2004a.Mix-Headset": sample.turns})
+
+
 def test_compare_end_to_end_on_pyannote_outputs(sample):
     """The 60 s mock cut into six 10 s recordings: pyannote 3.1 vs its exclusive turns vs oracle."""
     refs = windows(sample.reference_turns)
